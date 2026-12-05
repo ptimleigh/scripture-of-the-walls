@@ -178,3 +178,5 @@ details.previously p { margin: .6rem 0 0; font-family: var(--read-font); }
 .f-controls .icon-btn.play { border-color: var(--accent); }
 .f-controls .icon-btn:disabled { opacity: .3; }
 @media (min-width: 800px) { .f-sentence { font-size: calc(var(--read-size) * 1.9); } }
+.backup { margin: 1rem 0; border-top: 1px solid var(--line); padding-top: .8rem; }
+.backup summary { cursor: pointer; color: var(--muted); padding: .3rem 0; }

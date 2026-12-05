@@ -292,14 +292,16 @@ function settingsView() {
   <div class="field"><label>Font</label>${seg("font", ["serif", "sans"])}</div>
   <div class="field"><label>Underline names<small>Off turns names into plain text. “In this chapter” still lists everyone.</small></label>${seg("terms", [["all", "every mention"], ["first", "first only"], ["off", "off"]])}</div>
   <h2>Narration</h2>
-  ${toggle("recorded", "Use recorded narration", "Plays the studio-quality voice where it exists. Chapters or paragraphs without a recording use your device’s voice.")}
-  ${A.ttsSupported ? `
-  <div class="field"><label for="voice">Device voice<small>Used where there is no recording.</small></label>
-    <select id="voice"><option value="">Default</option>${vs.map((v) => `<option value="${esc(v.name)}" ${s.voice === v.name ? "selected" : ""}>${esc(v.name)}</option>`).join("")}</select></div>
-  <div class="field"><label>Try it</label><button class="chip-btn" id="try">▶ Test voice</button></div>` : `<p class="muted">Your browser doesn’t support built-in narration.</p>`}
-  ${toggle("pron", "Use pronunciation guide", "Say names like Naslayil and Hudashahar the way the wiki spells them.")}
+  ${toggle("recorded", "Use recorded narration", "Uses the narrator voice that comes with the book. Turn off to use your device’s own voice instead.")}
   ${toggle("autoadvance", "Continue to next chapter", "Keep narrating when a chapter ends.")}
   ${toggle("autoscroll", "Follow along", "Scroll the text to keep up with the narrator.")}
+  ${A.ttsSupported ? `<details class="backup"><summary>Backup voice (your device)</summary>
+    <p class="muted small">Only used for text that has no recording yet, such as a paragraph I just edited, or if you turn recorded narration off.</p>
+    <div class="field"><label for="voice">Device voice</label>
+      <select id="voice"><option value="">Default</option>${vs.map((v) => `<option value="${esc(v.name)}" ${s.voice === v.name ? "selected" : ""}>${esc(v.name)}</option>`).join("")}</select></div>
+    <div class="field"><label>Try it</label><button class="chip-btn" id="try">▶ Test voice</button></div>
+    ${toggle("pron", "Use pronunciation guide", "Say names like Naslayil and Hudashahar the way the wiki spells them.")}
+  </details>` : ""}
   <p class="muted small" style="margin-top:2rem">Progress and settings are saved only on this device.</p>`;
   view.querySelectorAll("[data-set]").forEach((b) => b.onclick = () => { set({ [b.dataset.set]: b.dataset.val }); store.applyAppearance(); settingsView(); });
   view.querySelectorAll("[data-toggle]").forEach((c) => c.onchange = () => { set({ [c.dataset.toggle]: c.checked }); if (c.dataset.toggle === "shield") settingsView(); });
