@@ -1,9 +1,10 @@
-// Narration. Two interchangeable engines behind one interface:
-//   - "tts":  browser speech synthesis, paragraph by paragraph (works today, no files needed)
-//   - "file": a recorded audio file with per-paragraph timestamps from data/audio.json
-// If data/audio.json has an entry for a chapter, the recording is used; otherwise TTS.
+// Narration. Each paragraph is played from whichever source is available and up to date:
+//   - a recorded clip from data/audio.json (made by tools/render_audio.py), if the clip was made from
+//     the paragraph's current text; otherwise
+//   - the browser's built-in text-to-speech.
+// So editing a paragraph never leaves stale audio playing: that paragraph falls back to TTS until re-rendered.
 import { get, set } from "./store.js";
-import { chapter, wiki, narrationText, splitSentences } from "./data.js";
+import { chapter, book, narrationText, splitSentences } from "./data.js";
 
 const synth = "speechSynthesis" in window ? window.speechSynthesis : null;
 export const ttsSupported = !!synth;
@@ -13,9 +14,17 @@ export const on = (ev, f) => (listeners[ev].add(f), () => listeners[ev].delete(f
 const emit = (ev, ...a) => listeners[ev].forEach((f) => f(...a));
 
 let ch = 0, items = [], pos = 0, sIdx = 0, state = "stopped", token = 0, sleepTimer = 0, sleepEnd = false, wake = null;
-let audio = null;
+let el = null, clipPos = -1;   // shared <audio> element, and which item it currently holds
 
-export const status = () => ({ ch, pos, count: items.length, state, mode: audio ? "file" : "tts", block: items[pos]?.i ?? -1 });
+const clipFor = (n, key, th) => {
+  if (!get().recorded) return null;
+  const c = book.audio?.clips?.[String(n)]?.[key];
+  return c && c.th === th ? c : null;      // only trust a clip made from the current text
+};
+/** True if any paragraph of chapter n has an up-to-date recording. */
+export const hasRecorded = (n) => !!chapter(n)?.blocks.some((b, i) => b.t === "p" && clipFor(n, String(i), b.h));
+
+export const status = () => ({ ch, pos, s: sIdx, count: items.length, state, mode: items[pos]?.clip ? "clip" : "tts", block: items[pos]?.i ?? -1 });
 
 function setState(s) { state = s; emit("state", status()); updateWake(); }
 async function updateWake() {
@@ -48,45 +57,70 @@ export function load(n, startBlock = 0) {
   stopEngines();
   const c = chapter(n); if (!c) return false;
   ch = n;
-  const rec = wiki.audio?.[String(n)];
-  if (rec?.src) {
-    audio = new Audio(rec.src); audio.preload = "metadata";
-    const keys = Object.keys(rec.marks).map(Number).sort((a, b) => a - b);
-    items = keys.map((i) => ({ i, at: rec.marks[i] }));
-    audio.addEventListener("timeupdate", onTime);
-    audio.addEventListener("ended", chapterEnded);
-  } else {
-    audio = null;
-    items = [{ i: -1, sents: [`Chapter ${n}. ${c.title}.`] }];
-    c.blocks.forEach((b, i) => { if (b.t === "p") items.push({ i, sents: splitSentences(b.x).map(narrationText) }); });
-  }
-  pos = Math.max(0, items.findIndex((it) => it.i >= startBlock)); sIdx = 0;
+  const head = c.blocks[0]?.t === "h" ? c.blocks[0] : null;
+  items = [{ i: -1, sents: [`Chapter ${n}. ${c.title}.`], clip: head ? clipFor(n, "0", head.h) : null }];
+  c.blocks.forEach((b, i) => {
+    if (b.t === "p") items.push({ i, sents: splitSentences(b.x).map(narrationText), clip: clipFor(n, String(i), b.h) });
+  });
+  pos = Math.max(0, items.findIndex((it) => it.i >= startBlock)); sIdx = 0; clipPos = -1;
   setState("paused");
   emit("para", ch, items[pos]?.i ?? -1);
   return true;
 }
 
+function getEl() {
+  // One shared element, created during the user's first tap: mobile browsers only allow
+  // back-to-back playback if the same element that was unlocked by a gesture keeps being reused.
+  if (!el) {
+    el = new Audio(); el.preload = "auto";
+    el.addEventListener("timeupdate", onTime);
+    el.addEventListener("ended", () => { if (state === "playing") itemDone(); });
+    el.addEventListener("error", () => {      // missing/blocked clip: fall back to the built-in voice for this paragraph
+      const it = items[pos]; if (!it?.clip || state !== "playing") return;
+      it.clip = null; clipPos = -1; startItem(sIdx);
+    });
+  }
+  return el;
+}
+
 function onTime() {
-  if (!audio) return;
-  let k = 0;
-  while (k + 1 < items.length && audio.currentTime >= items[k + 1].at) k++;
-  if (k !== pos) { pos = k; emit("para", ch, items[pos].i); }
+  const it = items[pos]; if (!it?.clip || !el) return;
+  const starts = it.clip.s; let k = 0;
+  while (k + 1 < starts.length && el.currentTime >= starts[k + 1]) k++;
+  if (k !== sIdx) { sIdx = k; emit("sentence", ch, it.i, k); }
   emit("state", status());
 }
 
 function stopEngines() {
   token++;
-  if (synth) synth.cancel();
-  if (audio) { audio.pause(); audio.removeEventListener("timeupdate", onTime); audio.removeEventListener("ended", chapterEnded); audio = null; }
+  synth?.cancel();
+  if (el) { el.pause(); el.removeAttribute("src"); el.load(); }
+  clipPos = -1;
 }
 
-function speakItem(startS = 0) {
-  if (!synth) return;
-  const my = ++token;
-  synth.cancel();
+function startItem(startS = 0) {
   const it = items[pos]; if (!it) return;
   sIdx = startS;
   emit("para", ch, it.i);
+  if (it.clip) playClip(it, startS); else speakTTS(it, startS);
+}
+
+function playClip(it, startS) {
+  token++; synth?.cancel();
+  const e = getEl(), offset = it.clip.s[startS] || 0;
+  e.src = it.clip.f; clipPos = pos;
+  e.defaultPlaybackRate = e.playbackRate = get().rate;
+  if (offset > 0) e.addEventListener("loadedmetadata", () => { e.currentTime = offset; }, { once: true });
+  e.play().catch(() => setState("paused"));
+  emit("sentence", ch, it.i, startS);
+  const nxt = items[pos + 1]?.clip; if (nxt) fetch(nxt.f).catch(() => {});   // warm the cache so the next clip starts instantly
+}
+
+function speakTTS(it, startS) {
+  if (!synth) return itemDone();
+  if (el) el.pause();
+  const my = ++token;
+  synth.cancel();
   const chunks = [];
   it.sents.forEach((t, s) => { if (s >= startS) chunkify(t).forEach((c) => chunks.push({ t: c, s })); });
   let k = 0, lastS = -1;
@@ -108,7 +142,7 @@ function speakItem(startS = 0) {
 }
 
 function itemDone() {
-  if (pos + 1 < items.length) { pos++; sIdx = 0; emit("state", status()); speakItem(0); }
+  if (pos + 1 < items.length) { pos++; sIdx = 0; emit("state", status()); startItem(0); }
   else chapterEnded();
 }
 
@@ -124,27 +158,38 @@ function chapterEnded() {
 
 export function play(startS) {
   if (!items.length) return;
-  if (audio) audio.play().catch(() => setState("paused")); else speakItem(startS ?? sIdx);
+  const it = items[pos];
+  if (startS === undefined && it.clip && clipPos === pos && el?.src) el.play().catch(() => setState("paused"));   // resume mid-clip
+  else startItem(startS ?? sIdx);
   setState("playing");
+  if ("mediaSession" in navigator && window.MediaMetadata) {
+    navigator.mediaSession.metadata = new MediaMetadata({ title: `Chapter ${ch}: ${chapter(ch).title}`, artist: "Scripture of the Walls" });
+  }
 }
 export function pause() {
-  if (audio) audio.pause(); else { token++; synth?.cancel(); }
+  token++; synth?.cancel(); el?.pause();
   setState("paused");
 }
 export const toggle = () => (state === "playing" ? pause() : play());
 export function seek(delta) {
   if (!items.length) return;
-  pos = Math.min(items.length - 1, Math.max(0, pos + delta)); sIdx = 0;
-  if (audio) audio.currentTime = items[pos].at;
-  else if (state === "playing") speakItem(0);
-  emit("para", ch, items[pos].i); emit("state", status());
+  pos = Math.min(items.length - 1, Math.max(0, pos + delta)); sIdx = 0; clipPos = -1;
+  if (state === "playing") startItem(0); else emit("para", ch, items[pos].i);
+  emit("state", status());
 }
 export function jumpToBlock(block, s = 0) {
   const k = items.findIndex((it) => it.i >= block);
-  if (k >= 0) { pos = k; sIdx = s; if (audio) audio.currentTime = items[k].at; else if (state === "playing") speakItem(s); emit("para", ch, items[pos].i); emit("state", status()); }
+  if (k < 0) return;
+  pos = k; sIdx = s; clipPos = -1;
+  if (state === "playing") startItem(s); else emit("para", ch, items[pos].i);
+  emit("state", status());
 }
 export function stop() { stopEngines(); items = []; ch = 0; pos = 0; setState("stopped"); }
-export function setRate(r) { set({ rate: r }); if (audio) audio.playbackRate = r; else if (state === "playing") speakItem(sIdx); }
+export function setRate(r) {
+  set({ rate: r });
+  if (el) el.defaultPlaybackRate = el.playbackRate = r;
+  if (state === "playing" && !items[pos]?.clip) startItem(sIdx);
+}
 export function setSleep(v) {
   clearTimeout(sleepTimer); sleepEnd = v === "end";
   if (v && v !== "0" && v !== "end") sleepTimer = setTimeout(() => { pause(); }, Number(v) * 60000);
@@ -152,6 +197,6 @@ export function setSleep(v) {
 
 if ("mediaSession" in navigator) {
   const ms = navigator.mediaSession;
-  ms.setActionHandler?.("play", play); ms.setActionHandler?.("pause", pause);
+  ms.setActionHandler?.("play", () => play()); ms.setActionHandler?.("pause", pause);
   ms.setActionHandler?.("nexttrack", () => seek(1)); ms.setActionHandler?.("previoustrack", () => seek(-1));
 }

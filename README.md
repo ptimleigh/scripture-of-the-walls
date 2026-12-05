@@ -30,15 +30,20 @@ To publish: upload the folder to any static host (GitHub Pages, Netlify, Cloudfl
 
 `pron` is the respelling shown to readers; `say` is what the narrator voice is fed. **Both are first guesses and need your ear.**
 
-## Adding recorded audio later
+## Recorded narration (free Kokoro voice)
 
-Drop an mp3 into `audio/` and describe it in `data/audio.json`. Any chapter listed there uses the recording instead of text-to-speech, with the same highlighting and controls:
+Narration is pre-rendered per paragraph with the free, open-source Kokoro voice (`af_heart`) and played from `audio/chNN/pNNNN.mp3`; `data/audio.json` maps each paragraph to its clip, a hash of the text it was made from, and where each sentence starts (so Focus mode follows the voice).
 
-```json
-{ "1": { "src": "audio/ch01.mp3", "marks": { "1": 0, "2": 12.4, "3": 21.9 } } }
+```
+python3 -m venv venv && venv/bin/pip install kokoro-onnx soundfile regex     # once; ffmpeg must be installed
+# download kokoro-v1.0.onnx and voices-v1.0.bin from github.com/thewh1teagle/kokoro-onnx/releases (model-files-v1.0)
+python3 tools/build.py
+venv/bin/python tools/render_audio.py --model kokoro-v1.0.onnx --voices voices-v1.0.bin [--chapters 2 3]
 ```
 
-`marks` maps paragraph index (the block number in `data/book.json`) to the start time in seconds.
+It is incremental and resumable: only paragraphs whose text (or name pronunciation) changed are re-rendered. If you edit a paragraph and don't re-render, the app notices the text no longer matches the clip and reads that paragraph with the device voice instead, never stale audio. Readers can turn recordings off in Settings.
+
+Later, hand-recorded or paid-voice mp3s can replace any clip: keep the same manifest shape (`f`, `th`, `s` sentence start times in seconds).
 
 ## Notes
 

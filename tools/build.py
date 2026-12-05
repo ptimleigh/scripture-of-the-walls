@@ -11,7 +11,7 @@ Spoiler gating works by "cues": a layer/timeline item carries a short phrase fro
 the chapter text. At build time the cue is resolved to the paragraph that contains
 it, so the reader only sees that fact once they've reached that paragraph.
 """
-import json, re, sys, pathlib
+import hashlib, json, re, sys, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CH_DIR = ROOT / "content" / "chapters"
@@ -25,6 +25,11 @@ def norm(s):
 def alias_regex(aliases):
     parts = sorted({norm(a) for a in aliases}, key=len, reverse=True)
     return re.compile(r"(?<![\w'])(?:" + "|".join(re.escape(p) for p in parts) + r")(?!\w)")
+
+def fingerprint(text):
+    """Short hash of a block's text. Recorded audio stores the hash of the text it was made from,
+    so the app can tell when a paragraph has been edited since it was recorded."""
+    return hashlib.sha1(text.encode("utf-8")).hexdigest()[:12]
 
 def parse_chapter(path):
     blocks = []
@@ -46,6 +51,9 @@ def main():
     for f in sorted(CH_DIR.glob("*.md")):
         n = int(f.stem)
         blocks = parse_chapter(f)
+        for b in blocks:
+            if "x" in b:
+                b["h"] = fingerprint(b["x"])
         title = next((b["x"] for b in blocks if b["t"] == "h"), f"Chapter {n}")
         words = sum(len(b["x"].split()) for b in blocks if b["t"] in ("p", "h"))
         chapters.append({"n": n, "title": title, "words": words, "blocks": blocks})

@@ -88,7 +88,7 @@ function show(i, { seek = true } = {}) {
   if (it.p != null) set({ last: { ch: st.n, p: it.p } });
   if (seek && it.type === "s") {
     const s = A.status();
-    if (s.ch === st.n && s.state !== "stopped" && s.mode === "tts") A.jumpToBlock(it.p, it.k);
+    if (s.ch === st.n && s.state !== "stopped") A.jumpToBlock(it.p, it.k);
   }
 }
 

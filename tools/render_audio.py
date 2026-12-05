@@ -1,0 +1,111 @@
+#!/usr/bin/env python3
+"""Render narration clips (one mp3 per paragraph) with the free Kokoro voice model.
+
+    python3 tools/render_audio.py --model PATH/kokoro-v1.0.onnx --voices PATH/voices-v1.0.bin [--chapters 1 2]
+
+Setup (once):  python3 -m venv venv && venv/bin/pip install kokoro-onnx soundfile regex
+               model files: https://github.com/thewh1teagle/kokoro-onnx/releases (model-files-v1.0)
+               ffmpeg must be installed.
+Run `python3 tools/build.py` first so data/book.json is current.
+
+It only re-renders what changed: each clip remembers a hash of the exact text that was spoken
+(plus voice and speed), so editing one paragraph, or fixing how a name is said, re-renders only
+the paragraphs affected. Output: audio/chNN/pNNNN.mp3 and data/audio.json.
+
+Each clip also records where every sentence starts, so Focus mode can follow the voice.
+"""
+import argparse, hashlib, io, json, pathlib, re, subprocess, sys
+import numpy as np, regex, soundfile as sf
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+VOICE, SPEED, VERSION = "af_heart", 0.95, 1      # bump VERSION to force a full re-render
+
+# Must match splitSentences() in js/data.js exactly (verified by tools/check_sentences.js).
+SPLIT = regex.compile(r"(?<=[.!?…][\"”’')\]]*)\s+(?=[\"“‘'(]?[A-Z“])")
+def sentences(text):
+    return [x.strip() for x in SPLIT.split(text) if x.strip()]
+
+def sha(s): return hashlib.sha1(s.encode("utf-8")).hexdigest()[:12]
+def norm(s): return s.replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
+
+# --- name respellings: same logic as spokenForm() in js/data.js
+def spoken(e):
+    join = lambda s: re.sub(r"(?<=\w)-(?=\w)", "", s)
+    if e.get("say"): return join(e["say"])
+    p = e.get("pron") or ""
+    if p and not re.search(r"[\s,]", p):
+        q = join(p.lower()); return q[0].upper() + q[1:]
+    return e["aliases"][0]
+
+def make_prep(wiki):
+    rules = []
+    for e in wiki["entries"]:
+        sp = spoken(e); multi = bool(re.search(r"[\s,]", sp))
+        target = e["aliases"][0] if multi else next((a for a in e["aliases"] if " " not in a), e["aliases"][0])
+        if sp != target:
+            rules.append((re.compile(r"(?<![\w'])" + re.escape(norm(target)) + r"(?!\w)"), sp))
+    def prep(t):
+        t = norm(t)
+        t = re.sub(r"\*{2,}ing", "bleeping", t); t = re.sub(r"\*{2,}", "bleep", t)
+        t = re.sub(r"\s*\n\s*", " ", t)
+        for rx, sp in rules: t = rx.sub(sp, t)
+        return t
+    return prep
+
+def encode_mp3(audio, sr):
+    wav = io.BytesIO(); sf.write(wav, audio, sr, format="WAV", subtype="PCM_16")
+    return subprocess.run(["ffmpeg", "-loglevel", "error", "-i", "pipe:0", "-ac", "1", "-b:a", "48k", "-f", "mp3", "pipe:1"],
+                          input=wav.getvalue(), capture_output=True, check=True).stdout
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--model", required=True); ap.add_argument("--voices", required=True)
+    ap.add_argument("--chapters", nargs="*", type=int); ap.add_argument("--limit", type=int, help="render at most N clips (testing)")
+    a = ap.parse_args()
+
+    from kokoro_onnx import Kokoro
+    book = json.loads((ROOT / "data/book.json").read_text(encoding="utf-8"))
+    wiki = json.loads((ROOT / "data/wiki.json").read_text(encoding="utf-8"))
+    prep = make_prep(wiki)
+    mpath = ROOT / "data/audio.json"
+    man = json.loads(mpath.read_text()) if mpath.exists() and mpath.read_text().strip() not in ("", "{}") else {}
+    if man.get("voice") != VOICE: man = {"voice": VOICE, "clips": {}}
+    k = Kokoro(a.model, a.voices)
+    done = 0
+
+    for c in book["chapters"]:
+        if a.chapters and c["n"] not in a.chapters: continue
+        n = str(c["n"]); clips = man["clips"].setdefault(n, {})
+        outdir = ROOT / "audio" / f"ch{c['n']:02d}"; outdir.mkdir(parents=True, exist_ok=True)
+        # key "0" = the spoken chapter announcement; other keys = paragraph block index
+        jobs = [("0", f"Chapter {c['n']}. {c['blocks'][0]['x']}." if c["blocks"][0]["t"] == "h" else f"Chapter {c['n']}.", c["blocks"][0].get("h", ""))]
+        jobs += [(str(i), b["x"], b["h"]) for i, b in enumerate(c["blocks"]) if b["t"] == "p"]
+        keep = {j[0] for j in jobs}
+        for stale in [x for x in clips if x not in keep]:
+            (ROOT / clips[stale]["f"]).unlink(missing_ok=True); del clips[stale]
+
+        for key, text, th in jobs:
+            sents = [prep(s) for s in sentences(text)]
+            rh = sha("|".join(sents) + f"|{VOICE}|{SPEED}|{VERSION}")
+            old = clips.get(key)
+            fpath = outdir / f"p{int(key):04d}.mp3"
+            if old and old.get("rh") == rh and fpath.exists():
+                old["th"] = th; continue
+            if a.limit is not None and done >= a.limit: break
+            parts, starts, t = [], [], 0.0
+            sr = 24000
+            for s in sents:
+                audio, sr = k.create(s, voice=VOICE, speed=SPEED, lang="en-us")
+                starts.append(round(t, 2)); parts += [audio, np.zeros(int(sr * 0.12), dtype=np.float32)]
+                t += len(audio) / sr + 0.12
+            parts.append(np.zeros(int(sr * 0.35), dtype=np.float32)); t += 0.35   # breath between paragraphs
+            fpath.write_bytes(encode_mp3(np.concatenate(parts), sr))
+            clips[key] = {"f": str(fpath.relative_to(ROOT)), "th": th, "rh": rh, "d": round(t, 2), "s": starts}
+            done += 1
+            mpath.write_text(json.dumps(man, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")   # resumable
+            print(f"ch{c['n']} block {key}: {t:.1f}s", flush=True)
+    mpath.write_text(json.dumps(man, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print("done; rendered", done, "clips")
+
+if __name__ == "__main__":
+    main()

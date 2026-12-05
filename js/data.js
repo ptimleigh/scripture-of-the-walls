@@ -26,7 +26,7 @@ export async function load() {
   for (const e of w.entries) for (const a of e.aliases) aliasMap.set(norm(a), e);
   const alts = [...aliasMap.keys()].sort((a, b) => b.length - a.length).map(reEsc);
   linkRx = new RegExp("(?<![\\w'])(?:" + alts.join("|") + ")(?!\\w)", "g");
-  wiki.audio = await fetch("data/audio.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+  book.audio = await fetch("data/audio.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({}));   // recorded clips (optional)
 }
 
 /** Split a paragraph into sentences. Keeps closing quotes with their sentence and does not

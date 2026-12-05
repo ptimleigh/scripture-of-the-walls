@@ -238,8 +238,9 @@ function settingsView() {
   <div class="field"><label>Font</label>${seg("font", ["serif", "sans"])}</div>
   <div class="field"><label>Underline names<small>Off turns names into plain text. “In this chapter” still lists everyone.</small></label>${seg("terms", [["all", "every mention"], ["first", "first only"], ["off", "off"]])}</div>
   <h2>Narration</h2>
+  ${toggle("recorded", "Use recorded narration", "Plays the studio-quality voice where it exists. Chapters or paragraphs without a recording use your device’s voice.")}
   ${A.ttsSupported ? `
-  <div class="field"><label for="voice">Voice<small>Uses your device’s built-in voices until recordings are added.</small></label>
+  <div class="field"><label for="voice">Device voice<small>Used where there is no recording.</small></label>
     <select id="voice"><option value="">Default</option>${vs.map((v) => `<option value="${esc(v.name)}" ${s.voice === v.name ? "selected" : ""}>${esc(v.name)}</option>`).join("")}</select></div>
   <div class="field"><label>Try it</label><button class="chip-btn" id="try">▶ Test voice</button></div>` : `<p class="muted">Your browser doesn’t support built-in narration.</p>`}
   ${toggle("pron", "Use pronunciation guide", "Say names like Naslayil and Hudashahar the way the wiki spells them.")}
@@ -271,7 +272,7 @@ function speakOnce(text, isName = false) {
 F.init({ startListening });
 const pl = { el: $("#player"), play: $("#pl-play"), title: $("#pl-title"), bar: $("#pl-bar i") };
 function startListening(n, fromBlock = 0, s = 0) {
-  if (!A.ttsSupported && !wiki.audio?.[n]) { alert("This browser has no built-in narration voice."); return; }
+  if (!A.ttsSupported && !A.hasRecorded(n)) { alert("This browser has no built-in narration voice."); return; }
   A.load(n, fromBlock); A.play(s);
 }
 function syncListenButton(st) {

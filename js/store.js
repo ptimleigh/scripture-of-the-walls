@@ -8,6 +8,7 @@ const defaults = {
   terms: "all",             // underline names: all | first | off (all mentions stay tappable)
   frontier: { ch: 0, p: 0 },// furthest point reached in the book
   last: { ch: 1, p: 0 },    // where to resume reading
+  recorded: true,           // use recorded narration where available
   rate: 1, voice: "", pron: true, autoadvance: true, autoscroll: true,
 };
 let state;
