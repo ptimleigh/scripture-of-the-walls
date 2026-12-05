@@ -39,7 +39,7 @@ function entrySheet(id) {
 }
 document.addEventListener("click", (ev) => {
   const say = ev.target.closest("[data-say]");
-  if (say) { const e = wiki.byId.get(say.dataset.say); if (e) speakOnce(e.say || e.aliases[0], true); return; }
+  if (say) { const e = wiki.byId.get(say.dataset.say); if (e) speakOnce(D.spokenForm(e), true); return; }
   const t = ev.target.closest("[data-entry]"); if (!t) return;
   const para = t.closest("[data-i]");
   if (para && ctx.readerCh) advance(ctx.readerCh, Number(para.dataset.i));

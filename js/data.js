@@ -88,13 +88,24 @@ export function entriesInChapter(n) {
 }
 
 /* ---------- narration text ---------- */
+/** What the voice should be fed for an entry's name: the hand-written `say` if there is one,
+ *  otherwise the displayed respelling (so the voice and the guide can never disagree). */
+export function spokenForm(e) {
+  if (e.say) return e.say;
+  if (e.pron && !/[\s,]/.test(e.pron)) { const p = e.pron.toLowerCase(); return p[0].toUpperCase() + p.slice(1); }
+  return e.aliases[0];
+}
+
 let pronRules = null;
 export function narrationText(raw) {
   if (!pronRules) {
-    pronRules = wiki.entries.filter((e) => e.say).map((e) => {
-      const a = norm(e.aliases[0]);
-      return [new RegExp("(?<![\\w'])" + reEsc(a) + "(?!\\w)", "g"), e.say];
-    });
+    pronRules = wiki.entries.map((e) => {
+      const sp = spokenForm(e);
+      // A multi-word respelling (e.g. "Tohu, Bohu, and Bala'") replaces the whole phrase;
+      // otherwise it replaces the single-word name only (so "King Azirashem" keeps its "King").
+      const target = /[\s,]/.test(sp) ? e.aliases[0] : (e.aliases.find((x) => !/\s/.test(x)) || e.aliases[0]);
+      return sp === target ? null : [new RegExp("(?<![\\w'])" + reEsc(norm(target)) + "(?!\\w)", "g"), sp];
+    }).filter(Boolean);
   }
   let t = norm(raw).replace(/\*{2,}ing/g, "bleeping").replace(/\*{2,}/g, "bleep").replace(/\s*\n\s*/g, " ");
   if (get().pron) for (const [rx, say] of pronRules) t = t.replace(rx, say);
