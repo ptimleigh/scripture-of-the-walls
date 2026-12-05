@@ -163,10 +163,14 @@ function textSheet() {
     <div class="field"><label for="q-size">Size</label><input id="q-size" type="range" min="0.9" max="1.7" step="0.05" value="${s.size}"></div>
     <div class="field"><label>Theme</label><div class="seg">${["lamplight", "parchment", "night"].map((t) => `<button class="chip-btn" data-theme="${t}" aria-pressed="${s.theme === t}">${t}</button>`).join("")}</div></div>
     <div class="field"><label>Font</label><div class="seg">${["serif", "sans"].map((t) => `<button class="chip-btn" data-font="${t}" aria-pressed="${s.font === t}">${t}</button>`).join("")}</div></div>
-    <div class="field"><label>Underline names</label><div class="seg">${[["all", "every"], ["first", "first"], ["off", "none"]].map(([v, l]) => `<button class="chip-btn" data-terms="${v}" aria-pressed="${s.terms === v}">${l}</button>`).join("")}</div></div>`);
+    <div class="field"><label>Underline names</label><div class="seg">${[["all", "every mention"], ["first", "first only"], ["off", "off"]].map(([v, l]) => `<button class="chip-btn" data-terms="${v}" aria-pressed="${s.terms === v}">${l}</button>`).join("")}</div></div>`);
   $("#q-size").oninput = (e) => { set({ size: Number(e.target.value) }); store.applyAppearance(); };
   sheetBody.querySelectorAll("[data-theme]").forEach((b) => b.onclick = () => { set({ theme: b.dataset.theme }); store.applyAppearance(); textSheet(); });
-  sheetBody.querySelectorAll("[data-terms]").forEach((b) => b.onclick = () => { set({ terms: b.dataset.terms }); store.applyAppearance(); textSheet(); });
+  sheetBody.querySelectorAll("[data-terms]").forEach((b) => b.onclick = () => {
+    set({ terms: b.dataset.terms }); store.applyAppearance();
+    if (ctx.readerCh) readerView(ctx.readerCh, ctx.topIndex);   // re-render so links appear/disappear immediately
+    textSheet();
+  });
   sheetBody.querySelectorAll("[data-font]").forEach((b) => b.onclick = () => { set({ font: b.dataset.font }); store.applyAppearance(); textSheet(); });
 }
 
@@ -232,7 +236,7 @@ function settingsView() {
   <div class="field"><label for="size">Text size</label><input id="size" type="range" min="0.9" max="1.7" step="0.05" value="${s.size}"></div>
   <div class="field"><label>Theme</label>${seg("theme", ["lamplight", "parchment", "night"])}</div>
   <div class="field"><label>Font</label>${seg("font", ["serif", "sans"])}</div>
-  <div class="field"><label>Underline names<small>Every name stays tappable, whatever you choose.</small></label>${seg("terms", [["all", "every mention"], ["first", "first only"], ["off", "none"]])}</div>
+  <div class="field"><label>Underline names<small>Off turns names into plain text. “In this chapter” still lists everyone.</small></label>${seg("terms", [["all", "every mention"], ["first", "first only"], ["off", "off"]])}</div>
   <h2>Narration</h2>
   ${A.ttsSupported ? `
   <div class="field"><label for="voice">Voice<small>Uses your device’s built-in voices until recordings are added.</small></label>

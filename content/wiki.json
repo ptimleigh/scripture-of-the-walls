@@ -23,7 +23,7 @@
       "type": "character",
       "aliases": ["Yarikha", "Yari"],
       "pron": "YAH-ree-khah",
-      "say": "Yah-ree-khah",
+      "say": "Yahreehah",
       "see": ["darashem", "shirvana", "gilshem", "hanan", "shabin", "kimah"],
       "layers": [
         {"ch": 1, "cue": "Is that you back there, Yarikha", "text": "A twelve-year-old girl who has hidden herself in the scribe’s lesson to hear the Scripture. Small for her age, stubborn, and polite under pressure."},
@@ -140,7 +140,7 @@
       "type": "character",
       "aliases": ["Hudashahar"],
       "pron": "hoo-dah-SHAH-har",
-      "say": "Hoo-dah-shah-har",
+      "say": "Hoodahshahar",
       "see": ["lantern-of-orun", "azirashem", "temple"],
       "layers": [
         {"ch": 1, "cue": "Chief Priest Hudashahar interrupted", "text": "Chief Priest of Durun. It is said he is the oldest of the Shamori and speaks directly to Orun. Beloved by the city."},
@@ -365,7 +365,7 @@
       "type": "character",
       "aliases": ["Moqed"],
       "pron": "moh-KED",
-      "say": "Moh-ked",
+      "say": "Mohkehd",
       "see": ["nadu", "scripture-of-beginning", "orun"],
       "layers": [
         {"ch": 1, "cue": "he was given the name Moqed", "text": "In the Scripture of Beginning, the first man to declare loyalty to Orun after the beast’s defeat, and was named Moqed."},

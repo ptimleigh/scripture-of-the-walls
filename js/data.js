@@ -57,6 +57,7 @@ export function advance(ch, p) {
  *  `seen` is a Set shared across the chapter: the first mention is styled strongly, repeats lightly.
  *  Only entries already introduced by this paragraph are linked, so a link never points at a locked entry. */
 export function linkParagraph(text, ch, p, seen) {
+  if (get().terms === "off") return esc(text);     // "Off" = plain text, no help links at all
   const t = norm(text);
   let out = "", last = 0, m;
   linkRx.lastIndex = 0;
@@ -92,8 +93,11 @@ export function entriesInChapter(n) {
 /** What the voice should be fed for an entry's name: the hand-written `say` if there is one,
  *  otherwise the displayed respelling (so the voice and the guide can never disagree). */
 export function spokenForm(e) {
-  if (e.say) return e.say;
-  if (e.pron && !/[\s,]/.test(e.pron)) { const p = e.pron.toLowerCase(); return p[0].toUpperCase() + p.slice(1); }
+  // Hyphens make speech engines pause between syllables ("Shah... been"), so the voice gets the
+  // respelling run together ("Shahbeen"). The hyphenated form stays on screen for readers.
+  const join = (s) => s.replace(/(\w)-(?=\w)/g, "$1");
+  if (e.say) return join(e.say);
+  if (e.pron && !/[\s,]/.test(e.pron)) { const p = join(e.pron.toLowerCase()); return p[0].toUpperCase() + p.slice(1); }
   return e.aliases[0];
 }
 
