@@ -96,6 +96,19 @@ def main():
     for t in wiki["timeline"]:
         t["p"] = resolve(t["ch"], t["cue"], "timeline")
 
+    # Leak check: wiki text must not name an entry before the reader has met it.
+    intro = {e["id"]: (e["layers"][0]["ch"], e["layers"][0]["p"]) for e in wiki["entries"]}
+    rxs = {e["id"]: alias_regex(e["aliases"]) for e in wiki["entries"]}
+    def leaks(text, pos, where, own=None):
+        for oid, rx in rxs.items():
+            if oid != own and rx.search(norm(text)) and intro[oid] > pos:
+                warnings.append(f"LEAK {where}: mentions {oid!r} before it is introduced (ch{intro[oid][0]} p{intro[oid][1]})")
+    for e in wiki["entries"]:
+        for L in e["layers"]:
+            leaks(L["text"], (L["ch"], L["p"]), f"{e['id']} ch{L['ch']} {L['cue'][:30]!r}", own=e["id"])
+    for t in wiki["timeline"]:
+        leaks(t["text"] + " " + t["when"], (t["ch"], t["p"]), f"timeline {t['cue'][:30]!r}")
+
     OUT.mkdir(exist_ok=True)
     book = {"title": "Scripture of the Walls", "chapters": chapters}
     (OUT / "book.json").write_text(json.dumps(book, ensure_ascii=False, indent=1), encoding="utf-8")

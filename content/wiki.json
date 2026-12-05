@@ -54,7 +54,9 @@
         {"ch": 2, "cue": "Darashem’s name, translated, means seeker of the sun", "text": "His name means “seeker of the sun”."},
         {"ch": 2, "cue": "you must slay the Naslayil", "text": "The chief priest and king believe he is the prophesied “Son of Durun” and order him to slay the Naslayil at noon tomorrow."},
         {"ch": 3, "cue": "Darashem stepped out of Durun for the first time", "text": "Steps outside the Walls for the first time, wearing his father’s armor. Orun’s protection holds beyond the Walls, but the Naslayil recovers from every wound."},
-        {"ch": 3, "cue": "he felt the iron grip of the Naslayil", "text": "Seized by the Naslayil after his father is turned into a Zeli, he escapes its talons but loses consciousness and falls from the sky. His family believes him dead."}
+        {"ch": 3, "cue": "he felt the iron grip of the Naslayil", "text": "Seized by the Naslayil’s talons after his father is turned into a shadowy creature, and carried toward the abyss."},
+        {"ch": 3, "cue": "Darashem passed out and plummeted to the ground", "text": "Breaks free by driving his helmet into the Naslayil’s talon, but loses consciousness and plummets."},
+        {"ch": 3, "cue": "Through the last sliver", "text": "Yarikha sees him fall as the gates lock. His family believes him dead."}
       ]
     },
     {
@@ -65,13 +67,14 @@
       "pron": "KEE-mah",
       "see": ["darashem", "sarar-tribe"],
       "layers": [
-        {"ch": 1, "cue": "Among the merchants was Kimah", "text": "A nomadic merchant a few years older than Yarikha, selling dyed red cloth and spices. Warm and funny, she is Darashem’s sweetheart and one of Yarikha’s favorite people."},
+        {"ch": 1, "cue": "Among the merchants was Kimah", "text": "A nomadic merchant a few years older than Yarikha, selling dyed red cloth and spices. Warm and funny, and one of Yarikha’s favorite people. Hanan jokes that she is “your brother’s future wife”."},
         {"ch": 1, "cue": "I don’t want to leave my family and my tribe", "text": "Wants Darashem to leave Durun with her. She doesn’t yet understand why he can’t."},
         {"ch": 1, "cue": "Please accept this modest tribute", "text": "Speaks for her tribe, the Sa’rar, before the king. She gives Kelivna a small silver crown with moons on it."},
         {"ch": 2, "cue": "Because you’re not Shamori", "text": "Learns about the Naslayil. Outsiders are not protected by Orun, which is why the beast never appears to them."},
         {"ch": 2, "cue": "I wanted to stay with you and your family tonight", "text": "Stays in Durun past sundown, which means she can no longer leave."},
         {"ch": 3, "cue": "You don’t have to do this", "text": "Begs Darashem not to fight, and offers to move to Durun if he’ll call it off. She ties her headscarf around his waist as a sash."},
-        {"ch": 4, "cue": "Keli brought me to the palace", "text": "After the battle she is cared for at the palace, then returns to the farm. Shirvana, lost in grief, sends her away, but Kimah is still milling grain in the courtyard."}
+        {"ch": 4, "cue": "Keli brought me to the palace", "text": "After the battle she is cared for at the palace, then returns to the farm. Shirvana, lost in grief, sends her away, but Kimah is still milling grain in the courtyard."},
+        {"ch": 1, "cue": "greeted with a kiss on the cheek", "text": "Darashem’s sweetheart: he greets her with a kiss, and she calls him “Dash”."}
       ]
     },
     {
@@ -96,11 +99,12 @@
       "pron": "shah-BEEN",
       "see": ["shazak", "abdishem", "yarikha"],
       "layers": [
-        {"ch": 1, "cue": "his grandson Shabin, was writing ahead", "text": "A student scribe, grandson of the elderly scribe Shazak and the same age as Yarikha. Distracted during the lesson, but gentle and loyal, and quick to take the blame for his friends."},
+        {"ch": 1, "cue": "his grandson Shabin, was writing ahead", "text": "A student scribe, grandson of the elderly scribe Shazak. Distracted during the lesson, writing ahead of the recitation."},
         {"ch": 1, "cue": "Shabin’s father was passing by", "text": "His father is Abdishem."},
         {"ch": 1, "cue": "memorized the letters backwards", "text": "Has memorized the Scripture’s letters “backwards and forwards”. He’s the one who told Yarikha how well his grandfather tells the Scripture of Beginning."},
         {"ch": 2, "cue": "holding two small clay tablets from the temple library", "text": "Fetches and returns sacred tablets from the temple library for his grandfather."},
-        {"ch": 4, "cue": "recording each affliction", "text": "Sits behind the chief priest with his father, recording each petitioner’s affliction and whether an offering was paid."}
+        {"ch": 4, "cue": "recording each affliction", "text": "Sits behind the chief priest with his father, recording each petitioner’s affliction and whether an offering was paid."},
+        {"ch": 1, "cue": "I did this, I let her sneak in", "text": "Gentle and loyal: he takes the blame for letting his friend Yarikha sneak in, and offers to remake the broken practice tablets himself. The same age as Yarikha."}
       ]
     },
     {
@@ -111,9 +115,10 @@
       "pron": "SHAH-zahk",
       "see": ["shabin", "abdishem", "scripture"],
       "layers": [
-        {"ch": 1, "cue": "The elderly scribe, Shazak", "text": "An elderly scribe who dictates the Scriptures to his students. Grandfather of Shabin."},
-        {"ch": 1, "cue": "I’m the chief scribe", "text": "The chief scribe of Durun, and unlike his son, gentle and unbothered about broken practice tablets: “The message is sacred. The clay is clay.”"},
-        {"ch": 2, "cue": "Are you familiar with the Scripture of Prophets", "text": "Keeper of the tablets in the temple library. He reads the two prophecies that name Darashem to the family."}
+        {"ch": 1, "cue": "The elderly scribe, Shazak", "text": "An elderly scribe who dictates the Scriptures to his students."},
+        {"ch": 1, "cue": "I’m the chief scribe", "text": "The chief scribe, and unlike his son, gentle and unbothered about broken practice tablets: “The message is sacred. The clay is clay.”"},
+        {"ch": 2, "cue": "Are you familiar with the Scripture of Prophets", "text": "Keeper of the tablets in the temple library. He reads the two prophecies that name Darashem to the family."},
+        {"ch": 1, "cue": "his grandson Shabin, was writing ahead", "text": "Grandfather of Shabin."}
       ]
     },
     {
@@ -140,9 +145,10 @@
       "layers": [
         {"ch": 1, "cue": "Chief Priest Hudashahar interrupted", "text": "Chief Priest of Durun. It is said he is the oldest of the Shamori and speaks directly to Orun. Beloved by the city."},
         {"ch": 1, "cue": "carried an ornate silver bowl", "text": "Carries the Lantern of Orun in a silver bowl. Wears a white tunic, a gold and silver ephod, and a white turban that echoes the Lantern."},
-        {"ch": 2, "cue": "You were a vessel for the Spirit of Orun", "text": "Declares that Darashem was a vessel for the Spirit of Orun and sends for the chief scribe to prove it with prophecy. Orders Darashem to slay the Naslayil."},
+        {"ch": 2, "cue": "You were a vessel for the Spirit of Orun", "text": "Declares that Darashem was a vessel for the Spirit of Orun and sends for the chief scribe to prove it with prophecy."},
         {"ch": 3, "cue": "Hudashahar’s smile faded", "text": "Objects to leaving the gate open for the battle, but the king overrules him."},
-        {"ch": 4, "cue": "umbral agents in our midst", "text": "After the disaster, argues that the loss proves enemies of the Temple are at work within the Walls, and that the “witches” should not be tolerated. He urges the king to take decisive action."}
+        {"ch": 4, "cue": "umbral agents in our midst", "text": "After the disaster, argues that the loss proves enemies of the Temple are at work within the Walls, and that the “witches” should not be tolerated. He urges the king to take decisive action."},
+        {"ch": 2, "cue": "you must slay the Naslayil", "text": "Orders Darashem to slay the Naslayil at noon tomorrow."}
       ]
     },
     {
@@ -196,7 +202,8 @@
       "pron": "KIN-shem",
       "see": ["azirashem", "kelivna", "kadshem"],
       "layers": [
-        {"ch": 1, "cue": "flanked by his daughter, Kelivna", "text": "The king’s youngest son. Has high military aspirations and trains with the royal guard. Delighted by the straight swords the Rakab bring."}
+        {"ch": 1, "cue": "flanked by his daughter, Kelivna", "text": "The king’s youngest son. Has high military aspirations and is often seen training with the royal guard."},
+        {"ch": 1, "cue": "Kinshem immediately began attacking the air", "text": "Delighted by the straight swords the Rakab tribe presents."}
       ]
     },
     {
@@ -207,8 +214,8 @@
       "pron": "sheer-VAH-nah",
       "see": ["gilshem", "yarikha", "darashem", "oral-tradition"],
       "layers": [
-        {"ch": 2, "cue": "Shirvana, Yarikha and Darashem", "text": "Mother of Yarikha and Darashem, and wife to Gilshem. Short but mighty, she manages the household, mills the farm’s grain and keeps the oral tradition alive."},
-        {"ch": 2, "cue": "most sought-after storyteller", "text": "Durun’s most sought-after storyteller. She named Yarikha."},
+        {"ch": 2, "cue": "Shirvana, Yarikha and Darashem", "text": "Mother of Yarikha and Darashem. Short but mighty, a force of nature who manages the household and mills the farm’s grain."},
+        {"ch": 2, "cue": "most sought-after storyteller", "text": "Wife of Gilshem and Durun’s most sought-after storyteller, who keeps the oral tradition alive. She named Yarikha."},
         {"ch": 3, "cue": "I would like to share with everyone a story", "text": "Tells the story of Moqed and Nadu as her mother and grandmother told it, with the crowd answering at set moments."},
         {"ch": 4, "cue": "Yarikha woke up in her parents", "text": "Overwhelmed by grief, she will not rise from bed or eat, and turns Kimah away."}
       ]
@@ -224,7 +231,7 @@
         {"ch": 2, "cue": "father Gilshem’s height", "text": "Yarikha and Darashem’s father, a tall man."},
         {"ch": 2, "cue": "Gilshem was a quiet and discerning man", "text": "Quiet, discerning and devout; he trained for the royal guard as a teen but inherited his parents’ farm instead. Husband of Shirvana."},
         {"ch": 3, "cue": "Inside were his father", "text": "Gives Darashem his old armor, khopesh and shield from his military days."},
-        {"ch": 3, "cue": "what was left was a new creature altogether", "text": "Argues for the gates to stay open, then charges out with a stolen khopesh to save his son. The Naslayil’s fire turns him into a Zeli."}
+        {"ch": 3, "cue": "what was left was a new creature altogether", "text": "Argues for the gates to stay open, then charges out with a stolen khopesh to save his son. The Naslayil’s fire turns him into a shadowy, faceless creature."}
       ]
     },
     {
@@ -275,7 +282,9 @@
       "say": "Eh-moo-nah",
       "see": ["balaam"],
       "layers": [
-        {"ch": 2, "cue": "Lie down, Emuna", "text": "Balaam’s loyal donkey. The narrator calls her “arguably the most famous donkey of all time”, though history never recorded her name."}
+        {"ch": 2, "cue": "Lie down, Emuna", "text": "A young boy’s faithful donkey, led to a rock at the base of a hill."},
+        {"ch": 2, "cue": "History never recorded her name", "text": "The narrator calls her “arguably the most famous donkey of all time” for her remarkable service and loyalty to this boy, though history never recorded her name."},
+        {"ch": 2, "cue": "My name is Balaam", "text": "The boy’s donkey. He is Balaam, and she is his only companion in the wilderness."}
       ]
     },
     {
@@ -286,7 +295,7 @@
       "pron": "",
       "see": ["balaam", "prophets"],
       "layers": [
-        {"ch": 2, "cue": "the goddess of this land hovering", "text": "A goddess who appears to Balaam, with dark olive skin, a glowing white robe and a horned, crescent-moon crown. She appears in bright green energy and wind."},
+        {"ch": 2, "cue": "the goddess of this land hovering", "text": "A goddess who appears to the boy, with dark olive skin, a glowing white robe and a horned, crescent-moon crown. She arrives in bright green energy and wind."},
         {"ch": 2, "cue": "I prefer to keep my name hidden", "text": "Withholds her name: “There is magic in a god’s name.” She makes a tall palm tree appear on the horizon to guide Balaam and conjures fruit trees for him."}
       ]
     },
@@ -299,12 +308,13 @@
       "say": "Oh-roon",
       "see": ["lantern-of-orun", "tohu-bohu-bala", "moqed", "scripture-of-beginning"],
       "layers": [
-        {"ch": 1, "cue": "Our god Orun saw", "text": "The god of the Shamori. In the Scripture of Beginning, he shines a great light on the three-headed beast and slays it, rescuing mankind from darkness."},
+        {"ch": 1, "cue": "Our god Orun saw", "text": "The god who, in the Scripture of Beginning, shines a great light on the three-headed beast and slays it, rescuing mankind from darkness."},
         {"ch": 1, "cue": "our Keeper", "text": "Called “our Keeper” in the Scripture."},
         {"ch": 1, "cue": "the Lantern of Orun", "text": "His flame, the Lantern, is kept in the temple by the chief priest."},
         {"ch": 2, "cue": "Orun, light of light", "text": "Prayers open: “Orun, light of light, guide of this world, sacred are your ways. Make known what is hidden, and protect that which is yours to keep.” Every child of Durun learns it on joining the temple."},
         {"ch": 2, "cue": "You were a vessel for the Spirit of Orun", "text": "Is said to have spoken through Darashem as “the Spirit of Orun”."},
-        {"ch": 3, "cue": "Orun was still protecting him beyond the wall", "text": "Darashem finds his protection holds beyond the Walls: the Naslayil’s black fire reflects off an invisible barrier around him."}
+        {"ch": 3, "cue": "Orun was still protecting him beyond the wall", "text": "Darashem finds his protection holds beyond the Walls: the Naslayil’s black fire reflects off an invisible barrier around him."},
+        {"ch": 1, "cue": "worshipped light as a gift from Orun", "text": "The god of the Shamori, who worship light as his gift."}
       ]
     },
     {
@@ -373,7 +383,11 @@
       "see": ["moqed", "tava", "lantern-of-orun"],
       "layers": [
         {"ch": 2, "cue": "story of Moqed and Nadu", "text": "Moqed’s younger brother, a figure in an old story that Darashem loves hearing his mother tell."},
-        {"ch": 3, "cue": "Now, Moqed had a younger brother named Nadu", "text": "In the oral story, Nadu waits in Durun for Tava, steals fire from Orun’s flame to search for her, and never finds her or the city again. He and his followers are doomed to wander forever. The one wandering light among the stars is Nadu, lost in the dark."}
+        {"ch": 3, "cue": "Now, Moqed had a younger brother named Nadu", "text": "Moqed’s younger brother. When the light led Nadu to the safety of Durun, Moqed was so overjoyed he slaughtered a calf and hosted a great feast."},
+        {"ch": 3, "cue": "a woman named Tava", "text": "He waited for Tava, who never came, and pleaded to take Orun’s flame to look for her. Moqed warned that the light can never leave the city."},
+        {"ch": 3, "cue": "stole into the temple to light it", "text": "Tired of waiting, he stole fire from Orun’s flame and left the city."},
+        {"ch": 3, "cue": "Nadu went out to look for Tava", "text": "He never found Tava, or Durun again. He will wander until the end of time, as will those who follow him."},
+        {"ch": 3, "cue": "except for one", "text": "The one wandering light among the stars is Nadu, lost in the dark."}
       ]
     },
     {
@@ -420,8 +434,8 @@
       "pron": "",
       "see": ["durun", "naslayil", "temple"],
       "layers": [
-        {"ch": 1, "cue": "before the safety of the Walls", "text": "The great walls of Durun. The Scripture speaks of “the safety of the Walls”."},
-        {"ch": 1, "cue": "forbidden from climbing above the sacred Wall", "text": "The Shamori are forbidden to climb above the sacred Wall."},
+        {"ch": 1, "cue": "before the safety of the Walls", "text": "The great Walls that the Scripture of Beginning calls “the safety of the Walls”."},
+        {"ch": 1, "cue": "forbidden from climbing above the sacred Wall", "text": "The walls of Durun are sacred: the Shamori are forbidden to climb above them."},
         {"ch": 2, "cue": "all who abandon the Walls shall be prey", "text": "Inside them, according to the Scripture of Prophets, the Shamori are kept safe; outside, they are prey to the Naslayil."},
         {"ch": 3, "cue": "He wondered why a city that small needed walls", "text": "Two massive stone slabs swinging on metal pivots form the gate. Beyond lie a plain of dirt and sand, bordered by a long mountain chain."}
       ]
@@ -434,8 +448,8 @@
       "pron": "",
       "see": ["hudashahar", "lantern-of-orun", "durun"],
       "layers": [
-        {"ch": 1, "cue": "not the temple library", "text": "The temple of Durun houses a library of the permanent Scripture tablets. Students practice on clay tablets that can be remade."},
-        {"ch": 1, "cue": "ledge outside the temple", "text": "The temple overlooks the city gate."},
+        {"ch": 1, "cue": "not the temple library", "text": "The temple houses a library of the permanent Scripture tablets. Students practice on clay tablets that can be remade."},
+        {"ch": 1, "cue": "ledge outside the temple", "text": "Durun’s great temple overlooks the city gate."},
         {"ch": 1, "cue": "No weapons, no witches, no tattoos", "text": "Offerings are made here on Full Moon Day, and entry is restricted: no weapons, no witches, no tattoos."},
         {"ch": 2, "cue": "holding two small clay tablets from the temple library", "text": "The chief scribe keeps the original prophecy tablets in its library."},
         {"ch": 3, "cue": "concentric rings from the colossal temple", "text": "At the center of the city and the only building allowed to rise higher than the Walls."},
@@ -450,7 +464,7 @@
       "pron": "",
       "see": ["naslayil", "tohu-bohu-bala"],
       "layers": [
-        {"ch": 1, "cue": "the earth was an abyss", "text": "In the Scripture of Beginning, the formless darkness the world was before Orun’s light."},
+        {"ch": 1, "cue": "the earth was an abyss", "text": "In the Scripture of Beginning, the formless darkness the world was before the light came."},
         {"ch": 2, "cue": "returning to its dark abyss", "text": "Where the Naslayil retreats after taking its prey."},
         {"ch": 3, "cue": "taking him back to the abyss", "text": "Reached through a tear in the sky. Darashem is carried toward it before he escapes."}
       ]
@@ -499,9 +513,10 @@
       "pron": "",
       "see": ["scripture-of-beginning", "scripture-of-prophets", "oral-tradition", "clay-tablets"],
       "layers": [
-        {"ch": 1, "cue": "Our world began in darkness", "text": "The sacred texts of the Shamori, recited and copied by scribes onto clay tablets. Individual scriptures have names, like the Scripture of Beginning."},
+        {"ch": 1, "cue": "Our world began in darkness", "text": "The sacred texts, recited aloud and copied down by scribes. Individual scriptures have names, like the Scripture of Beginning."},
         {"ch": 1, "cue": "tablet seven, line eighteen", "text": "Scriptures are quoted by name, tablet and line number."},
-        {"ch": 3, "cue": "While scribal practices focused on accurately replicating", "text": "The written Scripture, kept exact by scribes, is considered more official than the oral tradition."}
+        {"ch": 3, "cue": "While scribal practices focused on accurately replicating", "text": "The written Scripture, kept exact by scribes, is considered more official than the oral tradition."},
+        {"ch": 1, "cue": "The people of Durun, called the Shamori", "text": "These are the sacred texts of the Shamori."}
       ]
     },
     {
@@ -512,7 +527,10 @@
       "pron": "",
       "see": ["orun", "tohu-bohu-bala", "moqed"],
       "layers": [
-        {"ch": 1, "cue": "Scripture of Beginning", "text": "The Shamori creation story: before the Walls, the world was dark and ruled by a three-headed beast, until Orun’s light slew it. Men and women stood up and one declared loyalty to Orun and was named Moqed. Shazak is renowned for telling it."}
+        {"ch": 1, "cue": "Scripture of Beginning", "text": "The scripture that opens the book: a dark world ruled by a beast, until a god’s light arrives."},
+        {"ch": 1, "cue": "Our god Orun saw", "text": "Orun’s light blinds and slays the three-headed beast, rescuing mankind."},
+        {"ch": 1, "cue": "he was given the name Moqed", "text": "A man declares loyalty to Orun and is named Moqed."},
+        {"ch": 1, "cue": "no one tells the story better than you", "text": "Yarikha says no one tells it better than Shazak."}
       ]
     },
     {
@@ -547,7 +565,8 @@
       "layers": [
         {"ch": 2, "cue": "Are you familiar with the Scripture of Prophets", "text": "A scripture read in the temple often. Darashem admits its meaning usually escapes him."},
         {"ch": 2, "cue": "This scripture starts with a warning", "text": "Begins with a warning against worshipping foreign gods; the people who ignored it were punished by a “great hunter”. It promises safety within the Walls and prey-hood outside them."},
-        {"ch": 2, "cue": "Tablet six", "text": "Tablet six: when the people cry out for a victor, on the morrow at noon he will go forth to slay the darkness. Tablet thirty-two: “By the hand of Durun’s son will the darkness be slain, and by Orun’s voice you will know him… follower of the light… emancipator of the Shamori.”"}
+        {"ch": 2, "cue": "Tablet six", "text": "Tablet six: when the people cry out for a victor, on the morrow, when the sun stands at its height over Durun, he will go forth to slay the darkness."},
+        {"ch": 2, "cue": "Tablet thirty-two", "text": "Tablet thirty-two: “By the hand of Durun’s son will the darkness be slain, and by Orun’s voice you will know him… follower of the light… emancipator of the Shamori.”"}
       ]
     },
     {
@@ -666,7 +685,8 @@
       "say": "Ko-pesh",
       "see": ["rakab-tribe"],
       "layers": [
-        {"ch": 1, "cue": "armed with khopeshes", "text": "A sickle-shaped sword, the preferred weapon of the Shamori. The Rakab suggest straight blades are the future."}
+        {"ch": 1, "cue": "armed with khopeshes", "text": "A sickle-shaped sword, the preferred weapon of the Shamori."},
+        {"ch": 1, "cue": "the wind of change is blowing toward a straight-bladed weapon", "text": "The Rakab merchants suggest that straight blades are the future."}
       ]
     },
     {
@@ -677,7 +697,8 @@
       "pron": "",
       "see": ["scripture", "shazak"],
       "layers": [
-        {"ch": 1, "cue": "soft clay tablet perched on their knees", "text": "Students press characters into soft clay with a reed. Practice tablets are hardened and can be remade; the permanent texts are kept in the temple library."}
+        {"ch": 1, "cue": "soft clay tablet perched on their knees", "text": "Students press characters into soft clay with a small reed."},
+        {"ch": 1, "cue": "not the temple library", "text": "Practice tablets like these can be remade; the permanent texts are kept in the temple library."}
       ]
     },
     {
@@ -716,14 +737,14 @@
   ],
 
   "timeline": [
-    {"ch": 1, "cue": "Our world began in darkness", "when": "Before the Walls (myth)", "text": "Darkness and the three-headed beast. Orun’s light slays it, and Moqed is named."},
-    {"ch": 1, "cue": "Is that you back there, Yarikha", "when": "Full Moon Day · morning", "text": "Yarikha sneaks into the scribe’s house, knocks over practice tablets, and is rebuked by Abdishem."},
-    {"ch": 1, "cue": "Every month, when the calendar marked a full moon", "when": "Full Moon Day · midday", "text": "Durun’s gates are open. Yarikha, Hanan, Darashem and Kimah bring offerings to the temple."},
+    {"ch": 1, "cue": "Our world began in darkness", "when": "Before the Walls (myth)", "text": "A dark world ruled by a three-headed beast, until the god’s light slays it."},
+    {"ch": 1, "cue": "Every month, when the calendar marked a full moon", "when": "Full Moon Day · morning", "text": "Yarikha sneaks into the scribe’s house, knocks over practice tablets, and is rebuked by Abdishem."},
+    {"ch": 1, "cue": "greeted with a kiss on the cheek", "when": "Full Moon Day · midday", "text": "Durun’s gates are open. Yarikha, Hanan, Darashem and Kimah bring offerings to the temple."},
     {"ch": 1, "cue": "Darashem’s eyes began to glow", "when": "Full Moon Day · at the temple", "text": "Darashem collapses and cries, “Set us free!”"},
-    {"ch": 2, "cue": "A young boy led his foal to a large rock", "when": "Unknown time and place", "text": "Balaam’s encounter with the goddess in the wilderness."},
+    {"ch": 2, "cue": "My name is Balaam", "when": "Unknown time and place", "text": "Balaam’s encounter with the goddess in the wilderness."},
     {"ch": 2, "cue": "you must slay the Naslayil", "when": "Full Moon Day · afternoon", "text": "In the anteroom, the prophecies are read and Darashem is told he must slay the Naslayil at noon tomorrow."},
     {"ch": 2, "cue": "Darashem walked to Kimah", "when": "Full Moon Day · evening", "text": "Darashem and Yarikha talk on the farm. Kimah stays the night in Durun."},
-    {"ch": 3, "cue": "Darashem stepped out of Durun for the first time", "when": "The next day · noon", "text": "The gates open. Darashem fights the Naslayil; Gilshem is turned into a Zeli; Darashem is carried off and falls."},
+    {"ch": 3, "cue": "Darashem passed out and plummeted to the ground", "when": "The next day · noon", "text": "The gates open. Darashem fights the Naslayil; Gilshem is turned into a Zeli; Darashem is carried off and falls."},
     {"ch": 4, "cue": "Chief Priest Hudashahar was summoned", "when": "The day after the battle", "text": "The king and chief priest meet in the throne room."},
     {"ch": 4, "cue": "It’s been two days", "when": "Two days after the battle", "text": "Yarikha and Kimah try to bring Shirvana back to the world."},
     {"ch": 4, "cue": "On the third day of every week", "when": "Weekly", "text": "The temple’s gate for the afflicted opens."}
