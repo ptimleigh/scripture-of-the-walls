@@ -162,9 +162,11 @@ function textSheet() {
   openSheet(`<h2 id="sheet-title">Text</h2>
     <div class="field"><label for="q-size">Size</label><input id="q-size" type="range" min="0.9" max="1.7" step="0.05" value="${s.size}"></div>
     <div class="field"><label>Theme</label><div class="seg">${["lamplight", "parchment", "night"].map((t) => `<button class="chip-btn" data-theme="${t}" aria-pressed="${s.theme === t}">${t}</button>`).join("")}</div></div>
-    <div class="field"><label>Font</label><div class="seg">${["serif", "sans"].map((t) => `<button class="chip-btn" data-font="${t}" aria-pressed="${s.font === t}">${t}</button>`).join("")}</div></div>`);
+    <div class="field"><label>Font</label><div class="seg">${["serif", "sans"].map((t) => `<button class="chip-btn" data-font="${t}" aria-pressed="${s.font === t}">${t}</button>`).join("")}</div></div>
+    <div class="field"><label>Underline names</label><div class="seg">${[["all", "every"], ["first", "first"], ["off", "none"]].map(([v, l]) => `<button class="chip-btn" data-terms="${v}" aria-pressed="${s.terms === v}">${l}</button>`).join("")}</div></div>`);
   $("#q-size").oninput = (e) => { set({ size: Number(e.target.value) }); store.applyAppearance(); };
   sheetBody.querySelectorAll("[data-theme]").forEach((b) => b.onclick = () => { set({ theme: b.dataset.theme }); store.applyAppearance(); textSheet(); });
+  sheetBody.querySelectorAll("[data-terms]").forEach((b) => b.onclick = () => { set({ terms: b.dataset.terms }); store.applyAppearance(); textSheet(); });
   sheetBody.querySelectorAll("[data-font]").forEach((b) => b.onclick = () => { set({ font: b.dataset.font }); store.applyAppearance(); textSheet(); });
 }
 
@@ -218,7 +220,7 @@ function timelineView() {
 function settingsView() {
   const s = get(), f = s.frontier, vs = A.voices();
   view.className = "";
-  const seg = (key, opts) => `<div class="seg">${opts.map((o) => `<button class="chip-btn" data-set="${key}" data-val="${o}" aria-pressed="${s[key] === o}">${o}</button>`).join("")}</div>`;
+  const seg = (key, opts) => `<div class="seg">${opts.map((o) => { const [v, l] = Array.isArray(o) ? o : [o, o]; return `<button class="chip-btn" data-set="${key}" data-val="${v}" aria-pressed="${s[key] === v}">${l}</button>`; }).join("")}</div>`;
   const toggle = (key, label, hint) => `<div class="field"><label for="t-${key}">${label}<small>${hint}</small></label><input id="t-${key}" type="checkbox" data-toggle="${key}" ${s[key] ? "checked" : ""}></div>`;
   view.innerHTML = `<h1>Settings</h1>
   <h2>Spoilers</h2>
@@ -230,6 +232,7 @@ function settingsView() {
   <div class="field"><label for="size">Text size</label><input id="size" type="range" min="0.9" max="1.7" step="0.05" value="${s.size}"></div>
   <div class="field"><label>Theme</label>${seg("theme", ["lamplight", "parchment", "night"])}</div>
   <div class="field"><label>Font</label>${seg("font", ["serif", "sans"])}</div>
+  <div class="field"><label>Underline names<small>Every name stays tappable, whatever you choose.</small></label>${seg("terms", [["all", "every mention"], ["first", "first only"], ["off", "none"]])}</div>
   <h2>Narration</h2>
   ${A.ttsSupported ? `
   <div class="field"><label for="voice">Voice<small>Uses your device’s built-in voices until recordings are added.</small></label>

@@ -53,9 +53,9 @@ export function advance(ch, p) {
 }
 
 /* ---------- linking terms inside the text ---------- */
-/** Returns HTML for a paragraph with first-occurrence-per-chapter term links.
- *  `seen` is a Set shared across the chapter. Only entries already introduced
- *  by this paragraph are linked, so a link never points at a locked entry. */
+/** Returns HTML for a paragraph with every mention of a known term linked.
+ *  `seen` is a Set shared across the chapter: the first mention is styled strongly, repeats lightly.
+ *  Only entries already introduced by this paragraph are linked, so a link never points at a locked entry. */
 export function linkParagraph(text, ch, p, seen) {
   const t = norm(text);
   let out = "", last = 0, m;
@@ -64,10 +64,11 @@ export function linkParagraph(text, ch, p, seen) {
     const e = aliasMap.get(m[0]);
     const first = e.layers[0];
     const live = posVal(first.ch, first.p) <= posVal(ch, p);
-    if (!live || seen.has(e.id)) continue;
+    if (!live) continue;
+    const repeat = seen.has(e.id);
     seen.add(e.id);
     out += esc(text.slice(last, m.index)) +
-      `<button class="term" type="button" data-entry="${e.id}">${esc(text.slice(m.index, m.index + m[0].length))}</button>`;
+      `<button class="term${repeat ? " repeat" : ""}" type="button"${repeat ? ' tabindex="-1"' : ""} data-entry="${e.id}">${esc(text.slice(m.index, m.index + m[0].length))}</button>`;
     last = m.index + m[0].length;
   }
   return out + esc(text.slice(last));
