@@ -756,6 +756,7 @@
    "id": "balaam",
    "name": "Balaam",
    "type": "character",
+   "learn": "https://en.wikipedia.org/wiki/Balaam",
    "aliases": [
     "Balaam"
    ],
