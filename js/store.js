@@ -9,6 +9,7 @@ const defaults = {
   frontier: { ch: 0, p: 0 },// furthest point reached in the book
   last: { ch: 1, p: 0 },    // where to resume reading
   bookmarks: [],            // [{ ch, p, h }]  h = paragraph fingerprint, so a bookmark survives edits
+  tour: false,              // first-run walkthrough completed
   recorded: true,           // use recorded narration where available
   rate: 1, voice: "", pron: true, autoadvance: true, autoscroll: true,
 };

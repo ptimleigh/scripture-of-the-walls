@@ -4,6 +4,7 @@ import * as D from "./data.js";
 import { book, wiki, TYPES, chapter, linkParagraph, entryVisible, visibleLayers, advance, entriesInChapter, timelineVisible } from "./data.js";
 import * as A from "./audio.js";
 import * as F from "./focus.js";
+import * as Tour from "./tour.js";
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -302,6 +303,7 @@ function settingsView() {
     <div class="field"><label>Try it</label><button class="chip-btn" id="try">▶ Test voice</button></div>
     ${toggle("pron", "Use pronunciation guide", "Say names like Naslayil and Hudashahar the way the wiki spells them.")}
   </details>` : ""}
+  <div class="field"><label>Walkthrough<small>A quick tour of the reader’s buttons.</small></label><button class="chip-btn" id="tour-again">Replay</button></div>
   <p class="muted small" style="margin-top:2rem">Progress and settings are saved only on this device.</p>`;
   view.querySelectorAll("[data-set]").forEach((b) => b.onclick = () => { set({ [b.dataset.set]: b.dataset.val }); store.applyAppearance(); settingsView(); });
   view.querySelectorAll("[data-toggle]").forEach((c) => c.onchange = () => { set({ [c.dataset.toggle]: c.checked }); if (c.dataset.toggle === "shield") settingsView(); });
@@ -313,6 +315,7 @@ function settingsView() {
   };
   $("#reset").onclick = () => { if (confirm("Reset your reading progress on this device?")) { set({ frontier: { ch: 0, p: 0 }, last: { ch: 1, p: 0 } }); A.stop(); settingsView(); } };
   $("#voice")?.addEventListener("change", (e) => set({ voice: e.target.value }));
+  $("#tour-again").onclick = () => { set({ tour: false }); const n = get().last.ch || 1; if (location.hash === `#/read/${n}`) route(); else location.hash = `#/read/${n}`; };
   $("#try")?.addEventListener("click", () => speakOnce("Darashem stepped out of Durun for the first time."));
 }
 
@@ -383,6 +386,7 @@ function route() {
     else {
       readerView(n);
       if (sub === "focus") { ctx.observer?.disconnect(); F.open(n); }  // don't let the text underneath unlock spoilers
+      else Tour.maybeStart();
     }
   } else if (root === "wiki") { tab = "wiki"; arg ? entryView(arg) : wikiView(); }
   else if (root === "timeline") { tab = "timeline"; timelineView(); }

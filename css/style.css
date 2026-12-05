@@ -180,3 +180,15 @@ details.previously p { margin: .6rem 0 0; font-family: var(--read-font); }
 @media (min-width: 800px) { .f-sentence { font-size: calc(var(--read-size) * 1.9); } }
 .backup { margin: 1rem 0; border-top: 1px solid var(--line); padding-top: .8rem; }
 .backup summary { cursor: pointer; color: var(--muted); padding: .3rem 0; }
+
+/* First-run walkthrough */
+#tour { position: fixed; inset: 0; z-index: 80; }
+.tour-spot { position: fixed; border-radius: 12px; box-shadow: 0 0 0 100vmax rgba(0,0,0,.72); outline: 2px solid var(--accent); transition: all .25s; pointer-events: none; }
+.tour-card { position: fixed; left: 50%; transform: translateX(-50%); width: min(92vw, 24rem); background: var(--bg2); color: var(--text); border: 1px solid var(--line); border-radius: 14px; padding: 1rem 1.1rem .9rem; box-shadow: 0 8px 30px rgba(0,0,0,.5); outline: none; }
+.tour-card h3 { margin: .3rem 0 .2rem; font-size: 1.15rem; }
+.tour-card p { margin: 0 0 .8rem; color: var(--muted); line-height: 1.45; }
+.tour-dots { display: flex; gap: .3rem; }
+.tour-dots i { width: .45rem; height: .45rem; border-radius: 50%; background: var(--line); }
+.tour-dots i.on { background: var(--accent); }
+.tour-btns { display: flex; align-items: center; gap: .5rem; }
+.tour-btns .spacer { flex: 1; }
