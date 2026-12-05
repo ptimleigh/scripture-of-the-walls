@@ -1,0 +1,94 @@
+// Loads the book + wiki and answers the question the whole app is built around:
+// "given where this reader is, what are they allowed to know?"
+import { get, set, posVal } from "./store.js";
+
+export const norm = (s) => s.replace(/[’‘]/g, "'").replace(/[“”]/g, '"');
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+export const TYPES = {
+  character: "Characters", being: "Gods & beings", place: "Places", people: "Peoples",
+  scripture: "Scriptures", term: "Terms & customs",
+};
+
+export const book = { chapters: [] };
+export const wiki = { entries: [], timeline: [], chapters: {}, byId: new Map() };
+let aliasMap = new Map(), linkRx = null;
+
+export async function load() {
+  const [b, w] = await Promise.all([
+    fetch("data/book.json").then((r) => r.json()),
+    fetch("data/wiki.json").then((r) => r.json()),
+  ]);
+  book.chapters = b.chapters;
+  Object.assign(wiki, w);
+  wiki.byId = new Map(w.entries.map((e) => [e.id, e]));
+  for (const e of w.entries) for (const a of e.aliases) aliasMap.set(norm(a), e);
+  const alts = [...aliasMap.keys()].sort((a, b) => b.length - a.length).map(reEsc);
+  linkRx = new RegExp("(?<![\\w'])(?:" + alts.join("|") + ")(?!\\w)", "g");
+  wiki.audio = await fetch("data/audio.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+}
+
+export const chapter = (n) => book.chapters.find((c) => c.n === n);
+
+/* ---------- spoiler gating ---------- */
+const unlocked = (ch, p) => !get().shield || posVal(ch, p) <= posVal(get().frontier.ch, get().frontier.p);
+export const layerVisible = (l) => unlocked(l.ch, l.p);
+export const visibleLayers = (e) => e.layers.filter(layerVisible);
+export const entryVisible = (e) => layerVisible(e.layers[0]);
+export const timelineVisible = (t) => unlocked(t.ch, t.p);
+
+/** Move the "reached" marker forward (never back). */
+export function advance(ch, p) {
+  const f = get().frontier;
+  if (posVal(ch, p) > posVal(f.ch, f.p)) set({ frontier: { ch, p } });
+}
+
+/* ---------- linking terms inside the text ---------- */
+/** Returns HTML for a paragraph with first-occurrence-per-chapter term links.
+ *  `seen` is a Set shared across the chapter. Only entries already introduced
+ *  by this paragraph are linked, so a link never points at a locked entry. */
+export function linkParagraph(text, ch, p, seen) {
+  const t = norm(text);
+  let out = "", last = 0, m;
+  linkRx.lastIndex = 0;
+  while ((m = linkRx.exec(t))) {
+    const e = aliasMap.get(m[0]);
+    const first = e.layers[0];
+    const live = posVal(first.ch, first.p) <= posVal(ch, p);
+    if (!live || seen.has(e.id)) continue;
+    seen.add(e.id);
+    out += esc(text.slice(last, m.index)) +
+      `<button class="term" type="button" data-entry="${e.id}">${esc(text.slice(m.index, m.index + m[0].length))}</button>`;
+    last = m.index + m[0].length;
+  }
+  return out + esc(text.slice(last));
+}
+
+/** Entries mentioned in a chapter that the reader has already met. */
+export function entriesInChapter(n) {
+  const c = chapter(n), found = new Map();
+  c.blocks.forEach((b, i) => {
+    if (b.t !== "p") return;
+    const t = norm(b.x); let m; linkRx.lastIndex = 0;
+    while ((m = linkRx.exec(t))) {
+      const e = aliasMap.get(m[0]);
+      if (!found.has(e.id) && posVal(e.layers[0].ch, e.layers[0].p) <= posVal(n, i)) found.set(e.id, e);
+    }
+  });
+  return [...found.values()].filter(entryVisible);
+}
+
+/* ---------- narration text ---------- */
+let pronRules = null;
+export function narrationText(raw) {
+  if (!pronRules) {
+    pronRules = wiki.entries.filter((e) => e.say).map((e) => {
+      const a = norm(e.aliases[0]);
+      return [new RegExp("(?<![\\w'])" + reEsc(a) + "(?!\\w)", "g"), e.say];
+    });
+  }
+  let t = norm(raw).replace(/\*{2,}ing/g, "bleeping").replace(/\*{2,}/g, "bleep").replace(/\s*\n\s*/g, " ");
+  if (get().pron) for (const [rx, say] of pronRules) t = t.replace(rx, say);
+  return t;
+}

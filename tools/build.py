@@ -1,0 +1,112 @@
+#!/usr/bin/env python3
+"""Compile content/ into data/ for the web app and validate the wiki.
+
+    python3 tools/build.py
+
+Inputs : content/chapters/NN.md   (one file per chapter; "## " = heading, "* * *" = scene break)
+         content/wiki.json        (entries, timeline, chapter summaries)
+Outputs: data/book.json, data/wiki.json
+
+Spoiler gating works by "cues": a layer/timeline item carries a short phrase from
+the chapter text. At build time the cue is resolved to the paragraph that contains
+it, so the reader only sees that fact once they've reached that paragraph.
+"""
+import json, re, sys, pathlib
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+CH_DIR = ROOT / "content" / "chapters"
+OUT = ROOT / "data"
+
+def norm(s):
+    # Character-for-character so string indices line up with the original text.
+    return (s.replace("’", "'").replace("‘", "'")
+             .replace("“", '"').replace("”", '"').replace(" ", " "))
+
+def alias_regex(aliases):
+    parts = sorted({norm(a) for a in aliases}, key=len, reverse=True)
+    return re.compile(r"(?<![\w'])(?:" + "|".join(re.escape(p) for p in parts) + r")(?!\w)")
+
+def parse_chapter(path):
+    blocks = []
+    for raw in re.split(r"\n\s*\n", path.read_text(encoding="utf-8").strip()):
+        raw = raw.strip()
+        if not raw:
+            continue
+        if raw.startswith("## "):
+            blocks.append({"t": "h", "x": raw[3:].strip()})
+        elif re.fullmatch(r"(\*\s*){3,}", raw):
+            blocks.append({"t": "br"})
+        else:
+            blocks.append({"t": "p", "x": raw})
+    return blocks
+
+def main():
+    errors, warnings = [], []
+    chapters = []
+    for f in sorted(CH_DIR.glob("*.md")):
+        n = int(f.stem)
+        blocks = parse_chapter(f)
+        title = next((b["x"] for b in blocks if b["t"] == "h"), f"Chapter {n}")
+        words = sum(len(b["x"].split()) for b in blocks if b["t"] in ("p", "h"))
+        chapters.append({"n": n, "title": title, "words": words, "blocks": blocks})
+    by_n = {c["n"]: c for c in chapters}
+
+    wiki = json.loads((ROOT / "content" / "wiki.json").read_text(encoding="utf-8"))
+
+    def resolve(ch, cue, where):
+        c = by_n.get(ch)
+        if not c:
+            errors.append(f"{where}: chapter {ch} does not exist")
+            return 0
+        cue_n = norm(cue)
+        for i, b in enumerate(c["blocks"]):
+            if b["t"] != "br" and cue_n in norm(b["x"]):
+                return i
+        errors.append(f"{where}: cue not found in chapter {ch}: {cue!r}")
+        return 0
+
+    ids = set()
+    for e in wiki["entries"]:
+        if e["id"] in ids:
+            errors.append(f"duplicate id {e['id']}")
+        ids.add(e["id"])
+        for L in e["layers"]:
+            L["p"] = resolve(L["ch"], L["cue"], f"{e['id']}")
+        e["layers"].sort(key=lambda L: (L["ch"], L["p"]))  # display in reading order
+        for s in e.get("see", []):
+            if s not in {x["id"] for x in wiki["entries"]}:
+                errors.append(f"{e['id']}: 'see' refers to unknown id {s}")
+
+        # First time any alias appears in running text must not precede the first reveal.
+        rx = alias_regex(e["aliases"])
+        first = None
+        for c in chapters:
+            for i, b in enumerate(c["blocks"]):
+                if b["t"] == "p" and rx.search(norm(b["x"])):
+                    first = (c["n"], i)
+                    break
+            if first:
+                break
+        start = (e["layers"][0]["ch"], e["layers"][0]["p"])
+        if first is None:
+            warnings.append(f"{e['id']}: no alias occurs in the text")
+        elif first < start:
+            warnings.append(f"{e['id']}: appears at ch{first[0]} p{first[1]} before its first layer (ch{start[0]} p{start[1]}); the link will start later")
+
+    for t in wiki["timeline"]:
+        t["p"] = resolve(t["ch"], t["cue"], "timeline")
+
+    OUT.mkdir(exist_ok=True)
+    book = {"title": "Scripture of the Walls", "chapters": chapters}
+    (OUT / "book.json").write_text(json.dumps(book, ensure_ascii=False, indent=1), encoding="utf-8")
+    wiki.pop("_readme", None)
+    (OUT / "wiki.json").write_text(json.dumps(wiki, ensure_ascii=False, indent=1), encoding="utf-8")
+
+    print(f"{len(chapters)} chapters, {sum(c['words'] for c in chapters)} words, "
+          f"{len(wiki['entries'])} wiki entries, {len(wiki['timeline'])} timeline items")
+    for w in warnings: print("warning:", w)
+    for e in errors: print("ERROR:", e)
+    sys.exit(1 if errors else 0)
+
+if __name__ == "__main__":
+    main()

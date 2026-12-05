@@ -1,0 +1,11 @@
+{
+  "name": "Scripture of the Walls",
+  "short_name": "Scripture",
+  "description": "Read, listen and explore, with a spoiler-safe companion wiki.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#14110d",
+  "theme_color": "#14110d",
+  "icons": [{"src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}]
+}
