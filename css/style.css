@@ -93,6 +93,12 @@ button { cursor: pointer; }
 .prose { font-family: var(--read-font); font-size: var(--read-size); line-height: 1.75; }
 .prose p { margin: 0 0 1.05em; padding: .05em .4rem; margin-inline: -.4rem; border-radius: 6px; hyphens: auto; text-wrap: pretty; transition: background .3s; }
 .prose p.speaking { background: var(--hl); }
+.prose p { position: relative; cursor: pointer; }
+.prose p.bm::before { content: ""; position: absolute; left: -.55rem; top: .2em; width: .55rem; height: 1.3em; background: var(--accent, #c9a45c); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 75%, 0 100%); border-radius: 2px 2px 0 0; }
+.col { display: flex; flex-direction: column; gap: .5rem; margin-top: .8rem; }
+.bm-list li { display: flex; gap: .5rem; align-items: center; }
+.bm-go { flex: 1; text-align: left; background: none; border: 0; color: inherit; padding: .5rem .2rem; font: inherit; border-bottom: 1px solid var(--line, rgba(128,128,128,.25)); }
+.bm-go .num { display: block; font-size: .75rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
 .prose hr { border: 0; text-align: center; margin: 1.8rem 0; color: var(--muted); letter-spacing: .6em; }
 .prose hr::after { content: "◆ ◆ ◆"; font-size: .6rem; letter-spacing: .5em; }
 .prose h2 { font-size: 1.3rem; text-align: center; margin: 2rem 0 1rem; }

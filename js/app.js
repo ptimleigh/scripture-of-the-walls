@@ -40,11 +40,55 @@ function entrySheet(id) {
 document.addEventListener("click", (ev) => {
   const say = ev.target.closest("[data-say]");
   if (say) { const e = wiki.byId.get(say.dataset.say); if (e) sayName(e); return; }
-  const t = ev.target.closest("[data-entry]"); if (!t) return;
+  const bm = ev.target.closest("[data-bm]");
+  if (bm) { toggleBookmark(Number(bm.dataset.ch), Number(bm.dataset.bm)); paraSheet(Number(bm.dataset.ch), Number(bm.dataset.bm)); return; }
+  const act = ev.target.closest("[data-act]");
+  if (act) { paraAction(act.dataset.act, Number(act.dataset.ch), Number(act.dataset.p)); return; }
+  const t = ev.target.closest("[data-entry]");
+  if (!t) {   // tap on plain paragraph text: choose it as your place
+    const p = ctx.readerCh && ev.target.closest(".prose p[data-i]");
+    if (p && !ev.target.closest("a, button, summary") && !String(getSelection()).trim()) paraSheet(ctx.readerCh, Number(p.dataset.i));
+    return;
+  }
   const para = t.closest("[data-i]");
   if (para && ctx.readerCh) advance(ctx.readerCh, Number(para.dataset.i));
   entrySheet(t.dataset.entry);
 });
+
+/* ---------------- bookmarks & "start from here" ---------------- */
+const findBm = (ch, p) => get().bookmarks.findIndex((b) => b.ch === ch && b.p === p);
+function toggleBookmark(ch, p) {
+  const list = get().bookmarks.slice(), k = findBm(ch, p);
+  if (k >= 0) list.splice(k, 1); else list.push({ ch, p, h: chapter(ch).blocks[p].h });
+  set({ bookmarks: list.sort((a, b) => a.ch - b.ch || a.p - b.p) });
+  view.querySelector(`.prose [data-i="${p}"]`)?.classList.toggle("bm", k < 0);
+}
+/** Resolve a bookmark to its current paragraph (follows the text if paragraphs were added or removed above it). */
+function bmResolve(b) {
+  const c = chapter(b.ch); if (!c) return null;
+  if (c.blocks[b.p]?.h === b.h) return b.p;
+  const j = c.blocks.findIndex((x) => x.h === b.h);
+  return j >= 0 ? j : c.blocks[b.p] ? b.p : null;
+}
+const snippet = (ch, p, n = 110) => { const t = chapter(ch).blocks[p].x.replace(/\s+/g, " "); return t.length > n ? t.slice(0, n).replace(/\s\S*$/, "") + "…" : t; };
+function paraSheet(ch, p) {
+  const marked = findBm(ch, p) >= 0;
+  openSheet(`<div class="type-tag">Chapter ${ch}</div><h2 id="sheet-title">From here</h2>
+    <p class="muted small">“${esc(snippet(ch, p))}”</p>
+    <div class="col">
+      <button class="btn" data-act="listen" data-ch="${ch}" data-p="${p}">▶ Listen from here</button>
+      <button class="btn ghost" data-act="focus" data-ch="${ch}" data-p="${p}">Read sentence by sentence from here</button>
+      <button class="btn ghost" data-bm="${p}" data-ch="${ch}">${marked ? "🔖 Remove bookmark" : "🔖 Bookmark this paragraph"}</button>
+      <button class="btn ghost" data-act="place" data-ch="${ch}" data-p="${p}">This is where I am</button>
+    </div>`);
+}
+function paraAction(act, ch, p) {
+  sheetReturn = null; closeSheet();
+  if (act === "listen") { set({ last: { ch, p } }); startListening(ch, p); }
+  else if (act === "focus") { set({ last: { ch, p } }); location.hash = `#/read/${ch}/focus`; }
+  else if (act === "place") { set({ last: { ch, p } }); advance(ch, p); }
+}
+function goBookmark(ch, p) { set({ last: { ch, p } }); if (location.hash === `#/read/${ch}`) route(); else location.hash = `#/read/${ch}`; }
 
 /* ---------------- helpers ---------------- */
 const mins = (w) => Math.max(1, Math.round(w / 200));
@@ -58,6 +102,11 @@ function guardJump(n) {
 }
 
 /* ---------------- views ---------------- */
+function bmList() {
+  const items = get().bookmarks.map((b) => ({ ch: b.ch, p: bmResolve(b) })).filter((b) => b.p != null);
+  if (!items.length) return "";
+  return `<h2>Bookmarks</h2><ul class="plain bm-list">${items.map((b) => `<li><button class="bm-go" data-gob="${b.p}" data-ch="${b.ch}"><span class="num">Chapter ${b.ch}</span><span class="ttl">${esc(snippet(b.ch, b.p, 90))}</span></button><button class="chip-btn" data-rmb="${b.p}" data-ch="${b.ch}" aria-label="Remove bookmark">✕</button></li>`).join("")}</ul>`;
+}
 function homeView() {
   const f = get().frontier, last = get().last, lc = chapter(last.ch) || chapter(1);
   const rings = [30, 60, 90, 120, 150, 180].map((r) => `<circle cx="200" cy="200" r="${r}"/>`).join("");
@@ -84,9 +133,12 @@ function homeView() {
   <ul class="chapter-list">${book.chapters.map((c) => `<li><a href="#/read/${c.n}">${chapterTitle(c)}
     <span class="pill ${readState(c.n) === "reading" ? "on" : ""}">${readState(c.n) || mins(c.words) + " min"}</span></a></li>`).join("")}
     <li><span class="num" style="display:inline-block;padding:.8rem .2rem;color:var(--muted)">More chapters coming…</span></li></ul>
+  ${bmList()}
   ${recent.length ? `<h2>Recently discovered</h2><div class="related">${recent.map((e) => `<a class="chip-btn" href="#/wiki/${e.id}">${esc(e.name)}</a>`).join("")}</div>` : ""}
   <div class="notice">${get().shield ? "Spoiler shield is <strong>on</strong>: the wiki and timeline only reveal what you’ve reached." : "Spoiler shield is <strong>off</strong>: the wiki shows everything."}
     <a href="#/settings">Change</a></div>`;
+  view.querySelectorAll("[data-gob]").forEach((b) => (b.onclick = () => goBookmark(Number(b.dataset.ch), Number(b.dataset.gob))));
+  view.querySelectorAll("[data-rmb]").forEach((b) => (b.onclick = () => { toggleBookmark(Number(b.dataset.ch), Number(b.dataset.rmb)); homeView(); }));
   $("#home-listen").onclick = () => startListening(f.ch ? lc.n : 1, f.ch && last.ch === lc.n ? last.p : 0);
 }
 
@@ -100,7 +152,7 @@ function readerView(n, startP) {
     if (i === 0 && b.t === "h") return "";
     if (b.t === "br") return `<hr data-i="${i}" aria-label="Scene break">`;
     if (b.t === "h") return `<h2 data-i="${i}">${esc(b.x)}</h2>`;
-    return `<p data-i="${i}">${linkParagraph(b.x, n, i, seen)}</p>`;
+    return `<p data-i="${i}"${findBm(n, i) >= 0 ? ' class="bm"' : ""}>${linkParagraph(b.x, n, i, seen)}</p>`;
   }).join("");
   const prev = chapter(n - 1), next = chapter(n + 1);
   view.innerHTML = `
