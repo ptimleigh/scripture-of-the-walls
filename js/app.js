@@ -34,6 +34,7 @@ function entrySheet(id) {
     <h2 id="sheet-title">${esc(e.name)}</h2>
     ${e.pron ? `<div class="pron muted"><em>${esc(e.pron)}</em> ${(A.ttsSupported || book.audio?.names?.[e.id]) ? `<button class="chip-btn" data-say="${e.id}" aria-label="Hear how to say ${esc(e.name)}">▶ Hear</button>` : ""}</div>` : ""}
     ${visibleLayers(e).map((l) => `<div class="layer">${esc(l.text)}</div>`).join("")}
+    ${e.learn ? `<p class="small"><a href="${e.learn}" target="_blank" rel="noopener noreferrer">Real-world background (Wikipedia) ↗</a></p>` : ""}
     ${rel.length ? `<p class="small muted">Related</p><div class="related">${rel.map((r) => `<button class="chip-btn" data-entry="${r.id}">${esc(r.name)}</button>`).join("")}</div>` : ""}
     <p><a class="btn small ghost" href="#/wiki/${e.id}" data-close>Open in wiki</a></p>`);
 }
@@ -260,6 +261,7 @@ function entryView(id) {
   <article class="entry"><div class="type-tag">${TYPES[e.type]}</div><h1>${esc(e.name)}</h1>
   ${e.pron ? `<div class="pron">${esc(e.pron)} ${(A.ttsSupported || book.audio?.names?.[e.id]) ? `<button class="chip-btn" data-say="${e.id}" aria-label="Hear how to say ${esc(e.name)}">▶ Hear</button>` : ""}</div>` : ""}
   ${layers.map((l, i) => `<div class="layer ${i === layers.length - 1 ? "new" : ""}"><span class="from">From chapter ${l.ch}</span>${esc(l.text)}</div>`).join("")}
+  ${e.learn ? `<p class="small"><a href="${e.learn}" target="_blank" rel="noopener noreferrer">Real-world background (Wikipedia) ↗</a></p>` : ""}
   ${get().shield && locked ? `<div class="notice">More about this will be revealed as you keep reading.</div>` : ""}
   ${rel.length ? `<h3>Related</h3><div class="related">${rel.map((r) => `<a class="chip-btn" href="#/wiki/${r.id}">${esc(r.name)}</a>`).join("")}</div>` : ""}</article>`;
 }
