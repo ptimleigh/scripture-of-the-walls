@@ -18,7 +18,7 @@ import argparse, hashlib, io, json, pathlib, re, subprocess, sys
 import numpy as np, regex, soundfile as sf
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-VOICE, SPEED, VERSION = "af_heart", 0.95, 1      # bump VERSION to force a full re-render
+VOICE, SPEED, NAME_SPEED, VERSION = "af_heart", 0.95, 0.85, 1      # bump VERSION to force a full re-render
 
 # Must match splitSentences() in js/data.js exactly (verified by tools/check_sentences.js).
 SPLIT = regex.compile(r"(?<=[.!?…][\"”’')\]]*)\s+(?=[\"“‘'(]?[A-Z“])")
@@ -69,9 +69,23 @@ def main():
     prep = make_prep(wiki)
     mpath = ROOT / "data/audio.json"
     man = json.loads(mpath.read_text()) if mpath.exists() and mpath.read_text().strip() not in ("", "{}") else {}
-    if man.get("voice") != VOICE: man = {"voice": VOICE, "clips": {}}
+    if man.get("voice") != VOICE: man = {"voice": VOICE, "clips": {}, "names": {}}
     k = Kokoro(a.model, a.voices)
     done = 0
+
+    # Name pronunciations for the wiki "Hear" button: audio/names/<id>.mp3 (always checked, cheap)
+    names = man.setdefault("names", {}); (ROOT / "audio/names").mkdir(parents=True, exist_ok=True)
+    for e in wiki["entries"]:
+        if not e.get("pron"): continue
+        text = spoken(e)
+        rh = sha(f"{text}|{VOICE}|{NAME_SPEED}|{VERSION}")
+        f = ROOT / "audio/names" / f"{e['id']}.mp3"
+        if names.get(e["id"], {}).get("rh") == rh and f.exists(): continue
+        audio, sr = k.create(text + ".", voice=VOICE, speed=NAME_SPEED, lang="en-us")
+        f.write_bytes(encode_mp3(np.concatenate([audio, np.zeros(int(sr * 0.2), dtype=np.float32)]), sr))
+        names[e["id"]] = {"f": str(f.relative_to(ROOT)), "rh": rh}; print("name", e["id"], text, flush=True)
+    for gone in [i for i in names if i not in {e["id"] for e in wiki["entries"] if e.get("pron")}]:
+        (ROOT / names[gone]["f"]).unlink(missing_ok=True); del names[gone]
 
     for c in book["chapters"]:
         if a.chapters and c["n"] not in a.chapters: continue

@@ -32,14 +32,14 @@ function entrySheet(id) {
   openSheet(`
     <div class="type-tag">${TYPES[e.type]}</div>
     <h2 id="sheet-title">${esc(e.name)}</h2>
-    ${e.pron ? `<div class="pron muted"><em>${esc(e.pron)}</em> ${A.ttsSupported ? `<button class="chip-btn" data-say="${e.id}" aria-label="Hear how to say ${esc(e.name)}">▶ Hear</button>` : ""}</div>` : ""}
+    ${e.pron ? `<div class="pron muted"><em>${esc(e.pron)}</em> ${(A.ttsSupported || book.audio?.names?.[e.id]) ? `<button class="chip-btn" data-say="${e.id}" aria-label="Hear how to say ${esc(e.name)}">▶ Hear</button>` : ""}</div>` : ""}
     ${visibleLayers(e).map((l) => `<div class="layer">${esc(l.text)}</div>`).join("")}
     ${rel.length ? `<p class="small muted">Related</p><div class="related">${rel.map((r) => `<button class="chip-btn" data-entry="${r.id}">${esc(r.name)}</button>`).join("")}</div>` : ""}
     <p><a class="btn small ghost" href="#/wiki/${e.id}" data-close>Open in wiki</a></p>`);
 }
 document.addEventListener("click", (ev) => {
   const say = ev.target.closest("[data-say]");
-  if (say) { const e = wiki.byId.get(say.dataset.say); if (e) speakOnce(D.spokenForm(e), true); return; }
+  if (say) { const e = wiki.byId.get(say.dataset.say); if (e) sayName(e); return; }
   const t = ev.target.closest("[data-entry]"); if (!t) return;
   const para = t.closest("[data-i]");
   if (para && ctx.readerCh) advance(ctx.readerCh, Number(para.dataset.i));
@@ -206,7 +206,7 @@ function entryView(id) {
   const locked = e.layers.length - layers.length;
   view.innerHTML = `<p><a href="#/wiki">← Wiki</a></p>
   <article class="entry"><div class="type-tag">${TYPES[e.type]}</div><h1>${esc(e.name)}</h1>
-  ${e.pron ? `<div class="pron">${esc(e.pron)} ${A.ttsSupported ? `<button class="chip-btn" data-say="${e.id}" aria-label="Hear how to say ${esc(e.name)}">▶ Hear</button>` : ""}</div>` : ""}
+  ${e.pron ? `<div class="pron">${esc(e.pron)} ${(A.ttsSupported || book.audio?.names?.[e.id]) ? `<button class="chip-btn" data-say="${e.id}" aria-label="Hear how to say ${esc(e.name)}">▶ Hear</button>` : ""}</div>` : ""}
   ${layers.map((l, i) => `<div class="layer ${i === layers.length - 1 ? "new" : ""}"><span class="from">From chapter ${l.ch}</span>${esc(l.text)}</div>`).join("")}
   ${get().shield && locked ? `<div class="notice">More about this will be revealed as you keep reading.</div>` : ""}
   ${rel.length ? `<h3>Related</h3><div class="related">${rel.map((r) => `<a class="chip-btn" href="#/wiki/${r.id}">${esc(r.name)}</a>`).join("")}</div>` : ""}</article>`;
@@ -259,6 +259,15 @@ function settingsView() {
   $("#voice")?.addEventListener("change", (e) => set({ voice: e.target.value }));
   $("#try")?.addEventListener("click", () => speakOnce("Darashem stepped out of Durun for the first time."));
 }
+
+function sayName(e) {
+  const c = get().recorded && book.audio?.names?.[e.id];
+  if (!c) return speakOnce(D.spokenForm(e), true);
+  if (A.status().state === "playing") A.pause();
+  speechSynthesis?.cancel();
+  nameEl ||= new Audio(); nameEl.src = c.f; nameEl.play().catch(() => speakOnce(D.spokenForm(e), true));
+}
+let nameEl = null;
 
 function speakOnce(text, isName = false) {
   if (!A.ttsSupported) return;
