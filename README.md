@@ -17,6 +17,7 @@ To publish: upload the folder to any static host (GitHub Pages, Netlify, Cloudfl
 |---|---|
 | **Reader** | Chapters, adjustable text/theme, remembers your place. Names, places and terms are tappable and open a short card. |
 | **Spoiler shield** | The app tracks the furthest paragraph the reader has reached (scrolling or listening). Wiki facts, timeline events and "previously" recaps unlock only once that passage is reached, even mid-chapter. Readers can turn it off in Settings. |
+| **Focus mode** | One sentence at a time (tap, swipe, or arrow keys). Terms still open wiki cards, the narrator can read along and the display follows it. Facts from a paragraph unlock only when its last sentence is reached. |
 | **Narration** | Uses the device's built-in text-to-speech, paragraph by paragraph, with highlighting, speed, sleep timer and auto-advance. Names are spoken using the `say` respelling in the wiki. |
 | **Wiki / Timeline** | Searchable, filterable, cross-linked. |
 

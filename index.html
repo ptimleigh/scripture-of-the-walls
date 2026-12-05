@@ -15,6 +15,17 @@
 
 <main id="view" tabindex="-1" aria-live="polite"></main>
 
+<div id="focus" class="focus" hidden role="dialog" aria-label="Focus reading mode">
+  <div class="f-bar"><i></i></div>
+  <div class="f-top"><button id="fl-close" class="chip-btn" aria-label="Close focus mode">✕ Close</button><span class="f-count muted small"></span></div>
+  <div class="f-stage"><div class="f-card" tabindex="-1" aria-live="polite"></div></div>
+  <div class="f-controls">
+    <button id="fl-prev" class="icon-btn" aria-label="Previous sentence">‹</button>
+    <button id="fl-play" class="icon-btn play" aria-label="Listen from here">▶</button>
+    <button id="fl-next" class="icon-btn" aria-label="Next sentence">›</button>
+  </div>
+</div>
+
 <div id="player" class="player" hidden>
   <div class="player-row">
     <button id="pl-prev" class="icon-btn" aria-label="Previous paragraph">⏮</button>

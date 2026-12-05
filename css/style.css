@@ -151,3 +151,22 @@ details.previously p { margin: .6rem 0 0; font-family: var(--read-font); }
 
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 @media print { .tabs, .player, .reader-top { display: none; } body { background: #fff; color: #000; } }
+
+/* Focus mode */
+.focus { position: fixed; inset: 0; z-index: 40; background: var(--bg); display: flex; flex-direction: column; touch-action: pan-y; user-select: none; }
+.focus[hidden] { display: none; }
+.f-bar { height: 3px; background: var(--line); } .f-bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+.f-top { display: flex; justify-content: space-between; align-items: center; padding: .6rem 1rem; padding-top: calc(.6rem + env(safe-area-inset-top)); }
+.f-stage { flex: 1; display: grid; place-items: center; padding: 1rem 1.5rem; overflow: auto; }
+.f-card { width: min(100%, 40rem); text-align: center; outline: none; font-family: var(--read-font); animation: fin .25s ease-out; }
+@keyframes fin { from { opacity: 0; transform: translateY(8px); } }
+.f-sentence { margin: 0; font-size: calc(var(--read-size) * 1.45); line-height: 1.6; text-wrap: balance; }
+.f-card h1 { font-size: 2rem; margin: .3rem 0 1rem; } .f-card h2 { font-size: 1.5rem; }
+.f-kicker { letter-spacing: .25em; text-transform: uppercase; font-size: .75rem; color: var(--accent); font-family: var(--ui-font); }
+.f-hint { color: var(--muted); font-size: .9rem; font-family: var(--ui-font); }
+.f-ornament { color: var(--muted); letter-spacing: .6em; font-size: 1.1rem; }
+.f-controls { display: flex; justify-content: center; gap: 1.5rem; padding: .8rem 1rem calc(1rem + env(safe-area-inset-bottom)); }
+.f-controls .icon-btn { width: 3.2rem; height: 3.2rem; font-size: 1.2rem; border: 1px solid var(--line); }
+.f-controls .icon-btn.play { border-color: var(--accent); }
+.f-controls .icon-btn:disabled { opacity: .3; }
+@media (min-width: 800px) { .f-sentence { font-size: calc(var(--read-size) * 1.9); } }

@@ -3,6 +3,7 @@ import { get, set } from "./store.js";
 import * as D from "./data.js";
 import { book, wiki, TYPES, chapter, linkParagraph, entryVisible, visibleLayers, advance, entriesInChapter, timelineVisible } from "./data.js";
 import * as A from "./audio.js";
+import * as F from "./focus.js";
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -19,7 +20,7 @@ function openSheet(html) {
 }
 function closeSheet() {
   if (sheet.hidden) return;
-  sheet.hidden = true; sheetReturn?.focus?.(); sheetReturn = null;
+  sheet.hidden = true; if (F.isOpen()) F.focusCard(); else sheetReturn?.focus?.(); sheetReturn = null;
 }
 sheet.addEventListener("click", (e) => { if (e.target.closest("[data-close]")) closeSheet(); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !sheet.hidden) closeSheet(); });
@@ -38,7 +39,7 @@ function entrySheet(id) {
 }
 document.addEventListener("click", (ev) => {
   const t = ev.target.closest("[data-entry]"); if (!t) return;
-  const para = t.closest("p[data-i]");
+  const para = t.closest("[data-i]");
   if (para && ctx.readerCh) advance(ctx.readerCh, Number(para.dataset.i));
   entrySheet(t.dataset.entry);
 });
@@ -105,6 +106,7 @@ function readerView(n, startP) {
     <a class="chip-btn" href="#/" aria-label="All chapters">☰</a>
     <span class="spacer"></span>
     <button class="chip-btn" id="rd-cast">In this chapter</button>
+    <button class="chip-btn" id="rd-focus">Focus</button>
     <button class="chip-btn" id="rd-aa" aria-label="Text settings">Aa</button>
     <button class="chip-btn" id="rd-listen" aria-pressed="false">▶ Listen</button>
   </div>
@@ -135,6 +137,7 @@ function readerView(n, startP) {
 
   $("#rd-cast").onclick = () => castSheet(n);
   $("#rd-aa").onclick = textSheet;
+  $("#rd-focus").onclick = () => { set({ last: { ch: n, p: ctx.topIndex } }); location.hash = `#/read/${n}/focus`; };
   $("#rd-listen").onclick = () => {
     const st = A.status();
     if (st.ch === n && st.state !== "stopped") A.toggle(); else startListening(n, ctx.topIndex);
@@ -257,10 +260,11 @@ function speakOnce(text) {
 }
 
 /* ---------------- player ---------------- */
+F.init({ startListening });
 const pl = { el: $("#player"), play: $("#pl-play"), title: $("#pl-title"), bar: $("#pl-bar i") };
-function startListening(n, fromBlock = 0) {
+function startListening(n, fromBlock = 0, s = 0) {
   if (!A.ttsSupported && !wiki.audio?.[n]) { alert("This browser has no built-in narration voice."); return; }
-  A.load(n, fromBlock); A.play();
+  A.load(n, fromBlock); A.play(s);
 }
 function syncListenButton(st) {
   const b = $("#rd-listen"); if (!b) return;
@@ -285,7 +289,7 @@ A.on("state", (st) => {
   syncListenButton(st);
 });
 A.on("para", (n, i) => { highlight(n, i); if (i >= 0) { advance(n, i); set({ last: { ch: n, p: i } }); } });
-A.on("chapterchange", (n) => { if (ctx.readerCh === n - 1) location.hash = `#/read/${n}`; });
+A.on("chapterchange", (n) => { if (F.isOpen() && F.current() === n - 1) location.hash = `#/read/${n}/focus`; else if (ctx.readerCh === n - 1) location.hash = `#/read/${n}`; });
 $("#pl-play").onclick = A.toggle; $("#pl-prev").onclick = () => A.seek(-1); $("#pl-next").onclick = () => A.seek(1);
 $("#pl-close").onclick = () => { A.setSleep("0"); $("#pl-sleep").value = "0"; A.stop(); highlight(0, -1); };
 $("#pl-rate").value = String(get().rate); $("#pl-rate").onchange = (e) => A.setRate(Number(e.target.value));
@@ -293,16 +297,19 @@ $("#pl-sleep").onchange = (e) => A.setSleep(e.target.value);
 
 /* ---------------- router ---------------- */
 function route() {
-  closeSheet();
+  closeSheet(); F.close();
   ctx.observer?.disconnect(); ctx.readerCh = 0;
-  const [root, arg] = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
+  const [root, arg, sub] = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
   let tab = "home";
   if (!root) homeView();
   else if (root === "read") {
     tab = "read";
     const n = arg ? Number(arg) : (get().last.ch || 1);
     if (!guardJump(n)) { history.replaceState(null, "", "#/"); tab = "home"; homeView(); }
-    else readerView(n);
+    else {
+      readerView(n);
+      if (sub === "focus") { ctx.observer?.disconnect(); F.open(n); }  // don't let the text underneath unlock spoilers
+    }
   } else if (root === "wiki") { tab = "wiki"; arg ? entryView(arg) : wikiView(); }
   else if (root === "timeline") { tab = "timeline"; timelineView(); }
   else if (root === "settings") { tab = "settings"; settingsView(); }

@@ -29,6 +29,14 @@ export async function load() {
   wiki.audio = await fetch("data/audio.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
 }
 
+/** Split a paragraph into sentences. Keeps closing quotes with their sentence and does not
+ *  split inside a quote that continues ("I'm sorry," she said.). Used by Focus mode AND narration
+ *  so the two stay in step. */
+export function splitSentences(text) {
+  const parts = text.split(/(?<=[.!?\u2026]["\u201d\u2019')\]]*)\s+(?=["\u201c\u2018'(]?[A-Z\u201c])/);
+  return parts.map((x) => x.trim()).filter(Boolean);
+}
+
 export const chapter = (n) => book.chapters.find((c) => c.n === n);
 
 /* ---------- spoiler gating ---------- */
