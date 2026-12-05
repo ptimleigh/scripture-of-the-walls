@@ -22,8 +22,8 @@
       "name": "Yarikha",
       "type": "character",
       "aliases": ["Yarikha", "Yari"],
-      "pron": "yah-REE-kah",
-      "say": "Yah-ree-kah",
+      "pron": "YAH-ree-khah",
+      "say": "Yah-ree-khah",
       "see": ["darashem", "shirvana", "gilshem", "hanan", "shabin", "kimah"],
       "layers": [
         {"ch": 1, "cue": "Is that you back there, Yarikha", "text": "A twelve-year-old girl who has hidden herself in the scribe’s lesson to hear the Scripture. Small for her age, stubborn, and polite under pressure."},
@@ -271,7 +271,8 @@
       "name": "Emuna",
       "type": "character",
       "aliases": ["Emuna"],
-      "pron": "eh-MOO-nah",
+      "pron": "eh-moo-NAH",
+      "say": "Eh-moo-nah",
       "see": ["balaam"],
       "layers": [
         {"ch": 2, "cue": "Lie down, Emuna", "text": "Balaam’s loyal donkey. The narrator calls her “arguably the most famous donkey of all time”, though history never recorded her name."}
@@ -353,7 +354,7 @@
       "name": "Moqed",
       "type": "character",
       "aliases": ["Moqed"],
-      "pron": "MOH-ked",
+      "pron": "moh-KED",
       "say": "Moh-ked",
       "see": ["nadu", "scripture-of-beginning", "orun"],
       "layers": [
