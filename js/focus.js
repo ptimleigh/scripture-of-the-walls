@@ -27,7 +27,7 @@ function build(n) {
     else if (b.t === "h") out.push({ type: "head", p: i, text: b.x });
     else {
       const ss = splitSentences(b.x);
-      ss.forEach((s, k) => out.push({ type: "s", p: i, k, ref: `${bookName(n)} ${verseStarts(n)[i].c}:${verseStarts(n)[i].v + k}`, last: k === ss.length - 1, html: linkParagraph(s, n, i, seen) }));
+      ss.forEach((s, k) => out.push({ type: "s", p: i, k, ref: `${bookName(n)} ${verseStarts(n)[i].c}:${verseStarts(n)[i].vs[k]}`, last: k === ss.length - 1, html: linkParagraph(s, n, i, seen) }));
     }
   });
   out.push({ type: "end", p: c.blocks.length - 1 });

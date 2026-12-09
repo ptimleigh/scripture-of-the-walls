@@ -207,7 +207,7 @@ function readerView(n, startP) {
     if (!get().bible) return `<p data-i="${i}"${cls}>${linkParagraph(b.x, n, i, seen)}</p>`;
     const vs = D.verseStarts(n)[i];   // Bible mode: number each sentence; verse 1 of each story chapter gets a big numeral
     const cl = `${vs.start ? "newch" : ""}${findBm(n, i) >= 0 ? " bm" : ""}`.trim();
-    return `<p data-i="${i}"${cl ? ` class="${cl}"` : ""}>${D.splitSentences(b.x).map((s, k) => (vs.v + k === 1 ? `<span class="cn" aria-hidden="true">${vs.c}</span>` : `<sup class="vn" aria-hidden="true">${vs.v + k}</sup>`) + linkParagraph(s, n, i, seen)).join(" ")}</p>`;
+    return `<p data-i="${i}"${cl ? ` class="${cl}"` : ""}>${D.splitSentences(b.x).map((s, k) => (!vs.first[k] ? "" : vs.vs[k] === 1 ? `<span class="cn" aria-hidden="true">${vs.c}</span>` : `<sup class="vn" aria-hidden="true">${vs.vs[k]}</sup>`) + linkParagraph(s, n, i, seen)).join(" ")}</p>`;
   }).join("");
   const prev = chapter(n - 1), next = chapter(n + 1);
   view.innerHTML = `

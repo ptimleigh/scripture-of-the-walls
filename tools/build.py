@@ -86,7 +86,10 @@ def main():
             elif b["t"] == "p":
                 if after_break: starts.append(i)
                 after_break = False
-        for cue in extra.get(str(c["n"]), []):
+        cfg = extra.get(str(c["n"]), {})
+        if isinstance(cfg, list): cfg = {"split": cfg}
+        c["vb"], c["vj"] = cfg.get("break", []), cfg.get("join", [])      # verse overrides, applied by the app
+        for cue in cfg.get("split", []):
             i = resolve(c["n"], cue, f"bible.json ch{c['n']}")
             if c["blocks"][i]["t"] != "p": errors.append(f"bible.json ch{c['n']}: {cue!r} is not inside a paragraph")
             starts.append(i)

@@ -32,7 +32,7 @@ To publish: upload the folder to any static host (GitHub Pages, Netlify, Cloudfl
 
 ## Bible mode
 
-In Settings, Bible mode treats each chapter file as a "book" (named after its title) and each story segment as a numbered chapter, with every sentence a verse (visual only; the narrator doesn't read them). A new Bible chapter starts at every `* * *` scene break, plus any extra points listed in `content/bible.json` (a phrase from the paragraph that should start one). Verse numbers restart in each chapter. `tools/build.py` resolves the phrases and warns if one no longer matches after an edit.
+In Settings, Bible mode treats each chapter file as a "book" (named after its title) and each story segment as a numbered chapter, with each verse one complete idea (visual only; the narrator doesn't read the numbers). Sentences are grouped automatically: roughly 20 words per verse, tiny sentences ("he said.") stay with their neighbour, and a verse never crosses a paragraph. A new Bible chapter starts at every `* * *` scene break, plus any phrases listed under `split` in `content/bible.json`; `break` and `join` there force a verse to start or continue at a sentence containing a phrase. Verse numbers restart in each chapter. `tools/build.py` resolves the phrases and warns if one no longer matches after an edit.
 
 ## Recorded narration (free Kokoro voice)
 

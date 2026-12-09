@@ -38,19 +38,49 @@ export function splitSentences(text) {
 }
 
 /** Bible mode: each chapter file is a "book"; its "chapters" are story segments (scene breaks plus extra split points,
- *  see content/bible.json); every sentence is a "verse", numbered from 1 in each segment.
- *  Returns, per paragraph block index, { c: segment number, v: number of its first verse, start: begins a new segment }. */
+ *  see content/bible.json). A "verse" is one complete idea: usually a sentence or two, grouped automatically
+ *  (short sentences join their neighbour; very long ones stand alone), with "break"/"join" overrides in bible.json.
+ *  verseStarts(n)[block] = { c: chapter no., v: first verse no., start: begins a new chapter,
+ *                            vs: verse number of each sentence, first: does this sentence open its verse }. */
 const verseCache = new Map();
+const nWords = (s) => stripEm(s).split(/\s+/).filter(Boolean).length;
+function verseGroups(sents, brk, join) {
+  const first = sents.map(() => false); first[0] = true;
+  let w = 0;
+  sents.forEach((s, k) => {
+    const sw = nWords(s);
+    if (k > 0) {
+      const closes = w >= 18 || w + sw > 46;          // current verse is full: start a new one...
+      first[k] = closes && sw >= 6;                    // ...unless this is a tiny sentence ("he said.") that belongs with the last
+      if (first[k]) w = 0;
+    }
+    w += sw;
+  });
+  // a short final verse (under 8 words) folds back into the one before it
+  for (let k = sents.length - 1; k > 0; k--) {
+    if (!first[k]) continue;
+    const end = sents.findIndex((_, j) => j > k && first[j]), stop = end < 0 ? sents.length : end;
+    if (sents.slice(k, stop).reduce((t, s) => t + nWords(s), 0) < 8) first[k] = false;
+    break;
+  }
+  sents.forEach((s, k) => {
+    const t = norm(stripEm(s));
+    if (k > 0 && brk.some((p) => t.includes(norm(p)))) first[k] = true;
+    if (k > 0 && join.some((p) => t.includes(norm(p)))) first[k] = false;
+  });
+  return first;
+}
 export function verseStarts(n) {
   if (!verseCache.has(n)) {
     const ch = book.chapters.find((x) => x.n === n), segs = new Set(ch.seg || []), out = [];
-    let c = 0, v = 1;
+    let c = 0, v = 0;
     ch.blocks.forEach((b, i) => {
       if (b.t !== "p") return;
       const start = segs.has(i) || c === 0;
-      if (start) { c++; v = 1; }
-      out[i] = { c, v, start };
-      v += splitSentences(b.x).length;
+      if (start) { c++; v = 0; }
+      const sents = splitSentences(b.x), first = verseGroups(sents, ch.vb || [], ch.vj || []);
+      const v0 = v + 1, vs = first.map((f) => (f ? ++v : v));
+      out[i] = { c, v: v0, start, vs, first };
     });
     verseCache.set(n, out);
   }

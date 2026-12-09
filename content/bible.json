@@ -1,19 +1,36 @@
 {
-  "_about": "Bible mode: each chapter file is a 'book'; its 'chapters' start at every scene break, plus these extra split points. Each entry is a phrase from the paragraph that should START a new Bible chapter.",
-  "1": [
-    "In a stroke of poor timing",
-    "This is a great lesson, Father",
-    "The two made their way to Kimah’s cart",
-    "As alone time goes",
-    "Just then, Chief Priest Hudashahar interrupted",
-    "Just then, Darashem’s eyes began to glow"
-  ],
-  "2": [
-    "The elderly chief scribe shuffled back into the anteroom",
-    "What does any of this have to do with Darashem"
-  ],
-  "4": [
-    "Last in line, an older woman",
-    "Shabin was eager to leave the temple"
-  ]
+  "_about": "Bible mode. Each chapter file is a 'book'. 'split': phrases from paragraphs that should START a new Bible chapter (scene breaks always do). Verses: sentences are grouped automatically into complete ideas; 'break' lists phrases from sentences that must START a new verse, 'join' lists phrases from sentences that must stay in the same verse as the sentence before.",
+  "1": {
+    "split": [
+      "In a stroke of poor timing",
+      "This is a great lesson, Father",
+      "The two made their way to Kimah’s cart",
+      "As alone time goes",
+      "Just then, Chief Priest Hudashahar interrupted",
+      "Just then, Darashem’s eyes began to glow"
+    ],
+    "break": [],
+    "join": []
+  },
+  "2": {
+    "split": [
+      "The elderly chief scribe shuffled back into the anteroom",
+      "What does any of this have to do with Darashem"
+    ],
+    "break": [],
+    "join": []
+  },
+  "4": {
+    "split": [
+      "Last in line, an older woman",
+      "Shabin was eager to leave the temple"
+    ],
+    "break": [],
+    "join": []
+  },
+  "3": {
+    "split": [],
+    "break": [],
+    "join": []
+  }
 }

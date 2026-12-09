@@ -95,9 +95,9 @@ export async function buildPdf(opts) {
     sents.forEach((sent, k) => {
       let glueNext = false, prevTrail = true;
       if (opts.verses) {
-        const v = vs.v + k;
-        words.push(mkWord([v === 1 ? { t: String(vs.c), f: "b", s: page.size * 1.5, pad: 3 } : { t: String(v), f: "b", s: page.size * 0.62, raise: page.size * 0.38, pad: 1.5 }]));
-        glueNext = true;
+        const v = vs.vs[k];
+        if (vs.first[k]) words.push(mkWord([v === 1 ? { t: String(vs.c), f: "b", s: page.size * 1.5, pad: 3 } : { t: String(v), f: "b", s: page.size * 0.62, raise: page.size * 0.38, pad: 1.5 }]));
+        glueNext = vs.first[k];
       }
       for (const run of italicRuns(sent)) {
         const f = run.i ? "i" : "r", lead = /^\s/.test(run.t), trail = /\s$/.test(run.t);
