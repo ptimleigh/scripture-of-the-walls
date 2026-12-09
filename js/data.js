@@ -76,8 +76,12 @@ export function linkParagraph(text, ch, p, seen) {
     if (!live) continue;
     const repeat = seen.has(e.id);
     seen.add(e.id);
-    out += esc(text.slice(last, m.index)) +
-      `<button class="term${repeat ? " repeat" : ""}" type="button"${repeat ? ' tabindex="-1"' : ""} data-entry="${e.id}">${esc(text.slice(m.index, m.index + m[0].length))}</button>`;
+    // A button is an atomic inline, so browsers may wrap right after an opening quote: “ / Shabin.”
+    // Keep the quote and the name together in a no-wrap span.
+    let pre = text.slice(last, m.index), q = "";
+    if (/["“‘'(\[]$/.test(pre)) { q = pre.slice(-1); pre = pre.slice(0, -1); }
+    const btn = `<button class="term${repeat ? " repeat" : ""}" type="button"${repeat ? ' tabindex="-1"' : ""} data-entry="${e.id}">${esc(text.slice(m.index, m.index + m[0].length))}</button>`;
+    out += esc(pre) + (q ? `<span class="nb">${esc(q)}${btn}</span>` : btn);
     last = m.index + m[0].length;
   }
   return emHtml(out + esc(text.slice(last)));

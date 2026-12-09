@@ -192,3 +192,4 @@ details.previously p { margin: .6rem 0 0; font-family: var(--read-font); }
 .tour-dots i.on { background: var(--accent); }
 .tour-btns { display: flex; align-items: center; gap: .5rem; }
 .tour-btns .spacer { flex: 1; }
+.nb { white-space: nowrap; }
