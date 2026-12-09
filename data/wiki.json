@@ -67,13 +67,13 @@
      "ch": 2,
      "cue": "old and nearly forgotten word for the moon",
      "text": "Her name is an old, nearly forgotten word for the moon, older than the custom of adding livana to girls’ names. Her mother Shirvana chose it.",
-     "p": 32
+     "p": 30
     },
     {
      "ch": 2,
      "cue": "I’m actually quite jealous",
      "text": "Listens to the Scriptures by imagining herself as the hero of each story. Notices that almost every story is about men.",
-     "p": 143
+     "p": 141
     },
     {
      "ch": 3,
@@ -136,19 +136,19 @@
      "ch": 2,
      "cue": "I remember everything, my lord",
      "text": "Remembers every moment of the episode, as if someone else had used his body.",
-     "p": 40
+     "p": 38
     },
     {
      "ch": 2,
      "cue": "Darashem’s name, translated, means seeker of the sun",
      "text": "His name means “seeker of the sun”.",
-     "p": 72
+     "p": 70
     },
     {
      "ch": 2,
      "cue": "you must slay the Naslayil",
      "text": "The chief priest and king believe he is the prophesied “Son of Durun” and order him to slay the Naslayil at noon tomorrow.",
-     "p": 74
+     "p": 72
     },
     {
      "ch": 3,
@@ -217,13 +217,13 @@
      "ch": 2,
      "cue": "Because you’re not Shamori",
      "text": "Learns about the Naslayil. Outsiders are not protected by Orun, which is why the beast never appears to them.",
-     "p": 58
+     "p": 56
     },
     {
      "ch": 2,
      "cue": "I wanted to stay with you and your family tonight",
      "text": "Stays in Durun past sundown, which means she can no longer leave.",
-     "p": 168
+     "p": 166
     },
     {
      "ch": 3,
@@ -270,13 +270,19 @@
      "ch": 2,
      "cue": "my Nerhanan",
      "text": "His full name is Nerhanan. He begs his mother Ishara to be careful because the temple is cracking down on its enemies, and he admits he doesn’t think their craft works. He loves their family traditions anyway.",
-     "p": 105
+     "p": 103
     },
     {
      "ch": 3,
      "cue": "This used to be Hanan’s",
      "text": "The silver moon amulet Yarikha gives Darashem had been Hanan’s.",
      "p": 30
+    },
+    {
+     "ch": 4,
+     "cue": "Hanan called out for his mother",
+     "text": "Hidden on a rooftop by Shabin, he watches his mother dragged before the king.",
+     "p": 124
     }
    ]
   },
@@ -323,13 +329,13 @@
      "ch": 2,
      "cue": "holding two small clay tablets from the temple library",
      "text": "Fetches and returns sacred tablets from the temple library for his grandfather.",
-     "p": 46
+     "p": 44
     },
     {
      "ch": 4,
-     "cue": "recording each affliction",
+     "cue": "both serving as temple scribes",
      "text": "Sits behind the chief priest with his father, recording each petitioner’s affliction and whether an offering was paid.",
-     "p": 44
+     "p": 59
     }
    ]
   },
@@ -369,7 +375,7 @@
      "ch": 2,
      "cue": "Are you familiar with the Scripture of Prophets",
      "text": "Keeper of the tablets in the temple library. He reads the two prophecies that name Darashem to the family.",
-     "p": 47
+     "p": 45
     }
    ]
   },
@@ -401,9 +407,9 @@
     },
     {
      "ch": 4,
-     "cue": "recording each affliction",
+     "cue": "both serving as temple scribes",
      "text": "Sits behind the chief priest with Shabin recording each petitioner’s affliction and offering.",
-     "p": 44
+     "p": 59
     }
    ]
   },
@@ -438,13 +444,13 @@
      "ch": 2,
      "cue": "You were a vessel for the Spirit of Orun",
      "text": "Declares that Darashem was a vessel for the Spirit of Orun and sends for the chief scribe to prove it with prophecy.",
-     "p": 44
+     "p": 42
     },
     {
      "ch": 2,
      "cue": "you must slay the Naslayil",
      "text": "Orders Darashem to slay the Naslayil at noon tomorrow.",
-     "p": 74
+     "p": 72
     },
     {
      "ch": 3,
@@ -498,13 +504,13 @@
      "ch": 2,
      "cue": "Our family has been fed the promise of conquest",
      "text": "Hungry for conquest. His house has always been promised that the Naslayil’s death will begin an age of expansion “across the four corners”. He hasn’t named a successor.",
-     "p": 121
+     "p": 119
     },
     {
      "ch": 2,
      "cue": "It took him and a hundred other Shamori warriors",
      "text": "His own father misread signs and prophecies, trying to usher in that age, and was taken, along with a hundred Shamori warriors.",
-     "p": 127
+     "p": 125
     },
     {
      "ch": 3,
@@ -552,7 +558,7 @@
      "ch": 2,
      "cue": "I worry that your ambitions",
      "text": "Privately warns her father not to rush into acting on the priest’s reading of the day, since a similar certainty cost the family before. She is not his official advisor.",
-     "p": 119
+     "p": 117
     },
     {
      "ch": 3,
@@ -629,15 +635,15 @@
    "layers": [
     {
      "ch": 2,
-     "cue": "Shirvana, Yarikha and Darashem",
+     "cue": "Yarikha and Darashem’s mother, Shirvana",
      "text": "Mother of Yarikha and Darashem. Short but mighty, a force of nature who manages the household and mills the farm’s grain.",
-     "p": 31
+     "p": 29
     },
     {
      "ch": 2,
      "cue": "most sought-after storyteller",
      "text": "Wife of Gilshem and Durun’s most sought-after storyteller, who keeps the oral tradition alive. She named Yarikha.",
-     "p": 32
+     "p": 30
     },
     {
      "ch": 3,
@@ -671,13 +677,13 @@
      "ch": 2,
      "cue": "father Gilshem’s height",
      "text": "Yarikha and Darashem’s father, a tall man.",
-     "p": 32
+     "p": 30
     },
     {
      "ch": 2,
      "cue": "Gilshem was a quiet and discerning man",
      "text": "Quiet, discerning and devout; he trained for the royal guard as a teen but inherited his parents’ farm instead. Husband of Shirvana.",
-     "p": 35
+     "p": 33
     },
     {
      "ch": 3,
@@ -690,6 +696,45 @@
      "cue": "what was left was a new creature altogether",
      "text": "Argues for the gates to stay open, then charges out with a stolen khopesh to save his son. The Naslayil’s fire turns him into a shadowy, faceless creature.",
      "p": 81
+    }
+   ]
+  },
+  {
+   "id": "avna",
+   "name": "Avna",
+   "type": "character",
+   "aliases": [
+    "Avna"
+   ],
+   "pron": "AHV-nah",
+   "see": [
+    "ishara",
+    "witches"
+   ],
+   "layers": [
+    {
+     "ch": 2,
+     "cue": "Avna, poor thing",
+     "text": "Ishara’s neighbor, whose house is plagued by cursed moths that keep coming back to life.",
+     "p": 86
+    },
+    {
+     "ch": 4,
+     "cue": "Avna, your holiness",
+     "text": "An older woman who comes to the temple with doves, afflicted by moths. Her fine clothes don’t match the way she speaks.",
+     "p": 84
+    },
+    {
+     "ch": 4,
+     "cue": "I asked my neighbor Ishara for help",
+     "text": "Lets slip that her neighbor Ishara tried to help her, and that name is already on the temple’s list.",
+     "p": 90
+    },
+    {
+     "ch": 4,
+     "cue": "Avna reluctantly removed her ring",
+     "text": "Made to give up her ring as her offering.",
+     "p": 108
     }
    ]
   },
@@ -710,19 +755,25 @@
      "ch": 2,
      "cue": "Ishara, Hanan’s mother",
      "text": "Hanan’s mother. A cheerful, wild-haired hedge witch whose house is crammed with herbs, amulets and charms. She wears several amulets of goddess statues, crystals and animals.",
-     "p": 76
+     "p": 74
     },
     {
      "ch": 2,
      "cue": "Gatherer, healer. Break the curse",
-     "text": "Performs folk curse-breaking with herbs, hair, fire and chants. Her rite on Avna’s moth curse doesn’t work, and she must refer her to the temple.",
-     "p": 78
+     "text": "Performs folk curse-breaking with herbs, hair, fire and chants. Her rite on a neighbor’s moth curse doesn’t work, and she must refer her to the temple.",
+     "p": 76
     },
     {
      "ch": 2,
      "cue": "We do it because it’s who we are",
      "text": "Knows her craft doesn’t cure disease. She keeps it as family identity and heritage.",
-     "p": 105
+     "p": 103
+    },
+    {
+     "ch": 4,
+     "cue": "Hanan called out for his mother",
+     "text": "One of the five accused witches the guards bring before the king at the city gates.",
+     "p": 124
     }
    ]
   },
@@ -783,13 +834,19 @@
      "ch": 2,
      "cue": "deliver a message to their god, and only their god",
      "text": "Sent by the goddess to follow a palm tree to a walled city and deliver a secret message to its god alone.",
-     "p": 23
+     "p": 21
     },
     {
      "ch": 2,
      "cue": "I prefer to keep my name hidden",
      "text": "Was given fruit for the journey. The goddess wouldn’t give him her name.",
-     "p": 26
+     "p": 24
+    },
+    {
+     "ch": 4,
+     "cue": "For young Balaam, the worst part",
+     "text": "A week into the journey, nearly out of food and water, still following a palm tree that never gets closer.",
+     "p": 44
     }
    ]
   },
@@ -823,6 +880,12 @@
      "cue": "My name is Balaam",
      "text": "The boy’s donkey. He is Balaam, and she is his only companion in the wilderness.",
      "p": 10
+    },
+    {
+     "ch": 4,
+     "cue": "I don’t think that’s such a good idea, Balaam",
+     "text": "She can talk. She keeps steering Balaam away from strangers on the road.",
+     "p": 50
     }
    ]
   },
@@ -850,7 +913,7 @@
      "ch": 2,
      "cue": "I prefer to keep my name hidden",
      "text": "Withholds her name: “There is magic in a god’s name.” She makes a tall palm tree appear on the horizon to guide Balaam and conjures fruit trees for him.",
-     "p": 26
+     "p": 24
     }
    ]
   },
@@ -898,13 +961,13 @@
      "ch": 2,
      "cue": "You were a vessel for the Spirit of Orun",
      "text": "Is said to have spoken through Darashem as “the Spirit of Orun”.",
-     "p": 44
+     "p": 42
     },
     {
      "ch": 2,
      "cue": "Orun, light of light",
      "text": "Prayers open: “Orun, light of light, guide of this world, sacred are your ways. Make known what is hidden, and protect that which is yours to keep.” Every child of Durun learns it on joining the temple.",
-     "p": 116
+     "p": 114
     },
     {
      "ch": 3,
@@ -972,25 +1035,25 @@
      "ch": 2,
      "cue": "prey to the Naslayil",
      "text": "The hunter named in the Scripture of Prophets: all who abandon the Walls of Durun will be prey to it.",
-     "p": 51
+     "p": 49
     },
     {
      "ch": 2,
      "cue": "scooped up, eaten",
      "text": "It waits in the sky for any Shamori who leaves the Walls. Its victims are “scooped up, eaten, or turned into one of those… things”.",
-     "p": 56
+     "p": 54
     },
     {
      "ch": 2,
      "cue": "Because you’re not Shamori",
      "text": "Outsiders aren’t protected by Orun, which is why it never appears to them.",
-     "p": 58
+     "p": 56
     },
     {
      "ch": 2,
      "cue": "Banishment was an extreme punishment",
      "text": "Seen from inside the Walls, it breaks through the daylit sky to descend on banished Shamori, silences their screams and withdraws to its “dark abyss”. Sometimes the screams change into “something dark and inhuman”.",
-     "p": 63
+     "p": 61
     },
     {
      "ch": 3,
@@ -1082,7 +1145,7 @@
      "ch": 2,
      "cue": "story of Moqed and Nadu",
      "text": "Moqed’s younger brother, a figure in an old story that Darashem loves hearing his mother tell.",
-     "p": 160
+     "p": 158
     },
     {
      "ch": 3,
@@ -1158,7 +1221,7 @@
      "ch": 2,
      "cue": "When Shamar outsmarts the sorcerers",
      "text": "Yarikha names her favorite scripture heroes: Shamar, who outsmarts the sorcerers; Kesh, who wrestles the wolf; Nerhanan, who smashes the idol statue; and Adun, who defends the Wall from the Egyptian army while Uzzinu the Mighty holds the gate shut with his bare hands.",
-     "p": 157
+     "p": 155
     }
    ]
   },
@@ -1188,7 +1251,7 @@
      "ch": 2,
      "cue": "foreigners aren’t allowed within the Walls overnight",
      "text": "Orun’s protection covers everyone who sleeps within it, which is why foreigners are sent out before the gates close at sundown. Anyone who spends a night inside can’t leave.",
-     "p": 59
+     "p": 57
     },
     {
      "ch": 3,
@@ -1229,7 +1292,7 @@
      "ch": 2,
      "cue": "all who abandon the Walls shall be prey",
      "text": "Inside them, according to the Scripture of Prophets, the Shamori are kept safe; outside, they are prey to the Naslayil.",
-     "p": 51
+     "p": 49
     },
     {
      "ch": 3,
@@ -1278,7 +1341,7 @@
      "ch": 2,
      "cue": "holding two small clay tablets from the temple library",
      "text": "The chief scribe keeps the original prophecy tablets in its library.",
-     "p": 46
+     "p": 44
     },
     {
      "ch": 3,
@@ -1290,7 +1353,7 @@
      "ch": 4,
      "cue": "On the third day of every week",
      "text": "Opens its gates once a week to Shamori suffering from plagues, sickness or malicious spirits, to pray and receive penance.",
-     "p": 44
+     "p": 59
     }
    ]
   },
@@ -1317,7 +1380,7 @@
      "ch": 2,
      "cue": "returning to its dark abyss",
      "text": "Where the Naslayil retreats after taking its prey.",
-     "p": 63
+     "p": 61
     },
     {
      "ch": 3,
@@ -1357,7 +1420,7 @@
      "ch": 2,
      "cue": "Because you’re not Shamori",
      "text": "Kept safe within the Walls by Orun, and prey to the Naslayil outside them.",
-     "p": 58
+     "p": 56
     }
    ]
   },
@@ -1543,25 +1606,25 @@
      "ch": 2,
      "cue": "Are you familiar with the Scripture of Prophets",
      "text": "A scripture read in the temple often. Darashem admits its meaning usually escapes him.",
-     "p": 47
+     "p": 45
     },
     {
      "ch": 2,
      "cue": "This scripture starts with a warning",
      "text": "Begins with a warning against worshipping foreign gods; the people who ignored it were punished by a “great hunter”. It promises safety within the Walls and prey-hood outside them.",
-     "p": 51
+     "p": 49
     },
     {
      "ch": 2,
      "cue": "Tablet six",
      "text": "Tablet six: when the people cry out for a victor, on the morrow, when the sun stands at its height over Durun, he will go forth to slay the darkness.",
-     "p": 66
+     "p": 64
     },
     {
      "ch": 2,
      "cue": "Tablet thirty-two",
      "text": "Tablet thirty-two: “By the hand of Durun’s son will the darkness be slain, and by Orun’s voice you will know him… follower of the light… emancipator of the Shamori.”",
-     "p": 67
+     "p": 65
     }
    ]
   },
@@ -1584,19 +1647,19 @@
      "ch": 2,
      "cue": "By the hand of Durun’s son",
      "text": "The prophesied victor who will slay the darkness and be known as the “emancipator of the Shamori”. His name will mean “follower of the light”.",
-     "p": 67
+     "p": 65
     },
     {
      "ch": 2,
      "cue": "You think I’m the Son of Durun",
      "text": "Hudashahar and the king identify Darashem as this figure, because the voice of Orun spoke through him and because his name means “seeker of the sun”.",
-     "p": 69
+     "p": 67
     },
     {
      "ch": 2,
      "cue": "the house of Moqed",
      "text": "Kelivna points out that an older teaching expected the emancipator to come from the royal house, the house of Moqed.",
-     "p": 131
+     "p": 129
     }
    ]
   },
@@ -1619,7 +1682,7 @@
      "ch": 2,
      "cue": "keep the oral tradition alive",
      "text": "Stories passed down by telling, not just on clay tablets. Shirvana is a major keeper of it.",
-     "p": 32
+     "p": 30
     },
     {
      "ch": 3,
@@ -1681,7 +1744,7 @@
      "ch": 2,
      "cue": "old and nearly forgotten word for the moon",
      "text": "Yarikha is one of those older names, a word for the moon itself that predates livana.",
-     "p": 32
+     "p": 30
     }
    ]
   },
@@ -1726,7 +1789,7 @@
      "ch": 2,
      "cue": "Banishment was an extreme punishment",
      "text": "A punishment for treason against the crown or heresy against the temple, which has become more common lately. The gates open, the guilty party is put out, and the Naslayil descends while the city watches.",
-     "p": 63
+     "p": 61
     }
    ]
   },
@@ -1779,7 +1842,7 @@
      "ch": 2,
      "cue": "Gatherer, healer. Break the curse",
      "text": "In practice, the Shamori “witch” craft seen here is folk healing with herbs and incantations that has a family heritage. Ishara has no illusions that it works, but it means a great deal to her. Hanan fears the temple’s crackdown on those it labels as “enemies of the Temple”.",
-     "p": 78
+     "p": 76
     },
     {
      "ch": 4,
@@ -1835,8 +1898,8 @@
    "layers": [
     {
      "ch": 1,
-     "cue": "armed with khopeshes",
-     "text": "A sickle-shaped sword, the preferred weapon of the Shamori.",
+     "cue": "armed with sickle-shaped khopeshes",
+     "text": "A sickle-shaped sword carried by the temple guards.",
      "p": 72
     },
     {
@@ -1979,14 +2042,14 @@
    "cue": "you must slay the Naslayil",
    "when": "Full Moon Day · afternoon",
    "text": "In the anteroom, the prophecies are read and Darashem is told he must slay the Naslayil at noon tomorrow.",
-   "p": 74
+   "p": 72
   },
   {
    "ch": 2,
    "cue": "Darashem walked to Kimah",
    "when": "Full Moon Day · evening",
    "text": "Darashem and Yarikha talk on the farm. Kimah stays the night in Durun.",
-   "p": 171
+   "p": 169
   },
   {
    "ch": 3,
@@ -2014,7 +2077,14 @@
    "cue": "On the third day of every week",
    "when": "Weekly",
    "text": "The temple’s gate for the afflicted opens.",
-   "p": 44
+   "p": 59
+  },
+  {
+   "ch": 4,
+   "cue": "delivered five captives",
+   "when": "The same day",
+   "text": "Guards bring five accused witches before the king at the city gates.",
+   "p": 123
   }
  ]
 }

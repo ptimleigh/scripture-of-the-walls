@@ -88,7 +88,8 @@
         {"ch": 1, "cue": "meet up with you and Hanan at the gate", "text": "Yarikha’s friend: a goofy, dark-featured boy who carries a clay rattle everywhere and wears two amulets, one gold and one silver."},
         {"ch": 1, "cue": "He’s the witch’s boy", "text": "Turned away from the temple because his mother is considered a witch."},
         {"ch": 2, "cue": "my Nerhanan", "text": "His full name is Nerhanan. He begs his mother Ishara to be careful because the temple is cracking down on its enemies, and he admits he doesn’t think their craft works. He loves their family traditions anyway."},
-        {"ch": 3, "cue": "This used to be Hanan’s", "text": "The silver moon amulet Yarikha gives Darashem had been Hanan’s."}
+        {"ch": 3, "cue": "This used to be Hanan’s", "text": "The silver moon amulet Yarikha gives Darashem had been Hanan’s."},
+        {"ch": 4, "cue": "Hanan called out for his mother", "text": "Hidden on a rooftop by Shabin, he watches his mother dragged before the king."}
       ]
     },
     {
@@ -103,7 +104,7 @@
         {"ch": 1, "cue": "Shabin’s father was passing by", "text": "His father is Abdishem."},
         {"ch": 1, "cue": "memorized the letters backwards", "text": "Has memorized the Scripture’s letters “backwards and forwards”. He’s the one who told Yarikha how well his grandfather tells the Scripture of Beginning."},
         {"ch": 2, "cue": "holding two small clay tablets from the temple library", "text": "Fetches and returns sacred tablets from the temple library for his grandfather."},
-        {"ch": 4, "cue": "recording each affliction", "text": "Sits behind the chief priest with his father, recording each petitioner’s affliction and whether an offering was paid."},
+        {"ch": 4, "cue": "both serving as temple scribes", "text": "Sits behind the chief priest with his father, recording each petitioner’s affliction and whether an offering was paid."},
         {"ch": 1, "cue": "I did this, I let her sneak in", "text": "Gentle and loyal: he takes the blame for letting his friend Yarikha sneak in, and offers to remake the broken practice tablets himself. The same age as Yarikha."}
       ]
     },
@@ -131,7 +132,7 @@
       "layers": [
         {"ch": 1, "cue": "Shabin’s father was passing by with twigs", "text": "Shabin’s father and Shazak’s son. Quick to anger and violent toward Yarikha when she accidentally knocks over the tablets."},
         {"ch": 1, "cue": "soft doughy scribe’s apprentice", "text": "Still only a scribe’s apprentice despite being grown, which Yarikha holds against him. He quotes scripture to justify his anger; his father reminds him who the chief scribe is."},
-        {"ch": 4, "cue": "recording each affliction", "text": "Sits behind the chief priest with Shabin recording each petitioner’s affliction and offering."}
+        {"ch": 4, "cue": "both serving as temple scribes", "text": "Sits behind the chief priest with Shabin recording each petitioner’s affliction and offering."}
       ]
     },
     {
@@ -214,7 +215,7 @@
       "pron": "sheer-VAH-nah",
       "see": ["gilshem", "yarikha", "darashem", "oral-tradition"],
       "layers": [
-        {"ch": 2, "cue": "Shirvana, Yarikha and Darashem", "text": "Mother of Yarikha and Darashem. Short but mighty, a force of nature who manages the household and mills the farm’s grain."},
+        {"ch": 2, "cue": "Yarikha and Darashem’s mother, Shirvana", "text": "Mother of Yarikha and Darashem. Short but mighty, a force of nature who manages the household and mills the farm’s grain."},
         {"ch": 2, "cue": "most sought-after storyteller", "text": "Wife of Gilshem and Durun’s most sought-after storyteller, who keeps the oral tradition alive. She named Yarikha."},
         {"ch": 3, "cue": "I would like to share with everyone a story", "text": "Tells the story of Moqed and Nadu as her mother and grandmother told it, with the crowd answering at set moments."},
         {"ch": 4, "cue": "Yarikha woke up in her parents", "text": "Overwhelmed by grief, she will not rise from bed or eat, and turns Kimah away."}
@@ -235,6 +236,20 @@
       ]
     },
     {
+      "id": "avna",
+      "name": "Avna",
+      "type": "character",
+      "aliases": ["Avna"],
+      "pron": "AHV-nah",
+      "see": ["ishara", "witches"],
+      "layers": [
+        {"ch": 2, "cue": "Avna, poor thing", "text": "Ishara’s neighbor, whose house is plagued by cursed moths that keep coming back to life."},
+        {"ch": 4, "cue": "Avna, your holiness", "text": "An older woman who comes to the temple with doves, afflicted by moths. Her fine clothes don’t match the way she speaks."},
+        {"ch": 4, "cue": "I asked my neighbor Ishara for help", "text": "Lets slip that her neighbor Ishara tried to help her, and that name is already on the temple’s list."},
+        {"ch": 4, "cue": "Avna reluctantly removed her ring", "text": "Made to give up her ring as her offering."}
+      ]
+    },
+    {
       "id": "ishara",
       "name": "Ishara",
       "type": "character",
@@ -243,8 +258,9 @@
       "see": ["hanan", "witches"],
       "layers": [
         {"ch": 2, "cue": "Ishara, Hanan’s mother", "text": "Hanan’s mother. A cheerful, wild-haired hedge witch whose house is crammed with herbs, amulets and charms. She wears several amulets of goddess statues, crystals and animals."},
-        {"ch": 2, "cue": "Gatherer, healer. Break the curse", "text": "Performs folk curse-breaking with herbs, hair, fire and chants. Her rite on Avna’s moth curse doesn’t work, and she must refer her to the temple."},
-        {"ch": 2, "cue": "We do it because it’s who we are", "text": "Knows her craft doesn’t cure disease. She keeps it as family identity and heritage."}
+        {"ch": 2, "cue": "Gatherer, healer. Break the curse", "text": "Performs folk curse-breaking with herbs, hair, fire and chants. Her rite on a neighbor’s moth curse doesn’t work, and she must refer her to the temple."},
+        {"ch": 2, "cue": "We do it because it’s who we are", "text": "Knows her craft doesn’t cure disease. She keeps it as family identity and heritage."},
+        {"ch": 4, "cue": "Hanan called out for his mother", "text": "One of the five accused witches the guards bring before the king at the city gates."}
       ]
     },
     {
@@ -271,7 +287,8 @@
         {"ch": 2, "cue": "My name is Balaam", "text": "A young boy, son of Beor, who invokes a goddess in the wilderness with an altar of fieldstones, olive oil and straw."},
         {"ch": 2, "cue": "I was traveling with my family from Pitru", "text": "He was traveling from Pitru to Deir ’Alla when he was separated from his family, and is running out of food and water."},
         {"ch": 2, "cue": "deliver a message to their god, and only their god", "text": "Sent by the goddess to follow a palm tree to a walled city and deliver a secret message to its god alone."},
-        {"ch": 2, "cue": "I prefer to keep my name hidden", "text": "Was given fruit for the journey. The goddess wouldn’t give him her name."}
+        {"ch": 2, "cue": "I prefer to keep my name hidden", "text": "Was given fruit for the journey. The goddess wouldn’t give him her name."},
+        {"ch": 4, "cue": "For young Balaam, the worst part", "text": "A week into the journey, nearly out of food and water, still following a palm tree that never gets closer."}
       ]
     },
     {
@@ -285,7 +302,8 @@
       "layers": [
         {"ch": 2, "cue": "Lie down, Emuna", "text": "A young boy’s faithful donkey, led to a rock at the base of a hill."},
         {"ch": 2, "cue": "History never recorded her name", "text": "The narrator calls her “arguably the most famous donkey of all time” for her remarkable service and loyalty to this boy, though history never recorded her name."},
-        {"ch": 2, "cue": "My name is Balaam", "text": "The boy’s donkey. He is Balaam, and she is his only companion in the wilderness."}
+        {"ch": 2, "cue": "My name is Balaam", "text": "The boy’s donkey. He is Balaam, and she is his only companion in the wilderness."},
+        {"ch": 4, "cue": "I don’t think that’s such a good idea, Balaam", "text": "She can talk. She keeps steering Balaam away from strangers on the road."}
       ]
     },
     {
@@ -688,7 +706,7 @@
       "say": "Ko-pesh",
       "see": ["rakab-tribe"],
       "layers": [
-        {"ch": 1, "cue": "armed with khopeshes", "text": "A sickle-shaped sword, the preferred weapon of the Shamori."},
+        {"ch": 1, "cue": "armed with sickle-shaped khopeshes", "text": "A sickle-shaped sword carried by the temple guards."},
         {"ch": 1, "cue": "the wind of change is blowing toward a straight-bladed weapon", "text": "The Rakab merchants suggest that straight blades are the future."}
       ]
     },
@@ -754,6 +772,7 @@
     {"ch": 3, "cue": "Darashem passed out and plummeted to the ground", "when": "The next day · noon", "text": "The gates open. Darashem fights the Naslayil; Gilshem is turned into a Zeli; Darashem is carried off and falls."},
     {"ch": 4, "cue": "Chief Priest Hudashahar was summoned", "when": "The day after the battle", "text": "The king and chief priest meet in the throne room."},
     {"ch": 4, "cue": "It’s been two days", "when": "Two days after the battle", "text": "Yarikha and Kimah try to bring Shirvana back to the world."},
-    {"ch": 4, "cue": "On the third day of every week", "when": "Weekly", "text": "The temple’s gate for the afflicted opens."}
+    {"ch": 4, "cue": "On the third day of every week", "when": "Weekly", "text": "The temple’s gate for the afflicted opens."},
+    {"ch": 4, "cue": "delivered five captives", "when": "The same day", "text": "Guards bring five accused witches before the king at the city gates."}
   ]
 }

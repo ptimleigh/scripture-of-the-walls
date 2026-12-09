@@ -89,22 +89,28 @@ def main():
 
     for c in book["chapters"]:
         if a.chapters and c["n"] not in a.chapters: continue
-        n = str(c["n"]); clips = man["clips"].setdefault(n, {})
+        n = str(c["n"])
         outdir = ROOT / "audio" / f"ch{c['n']:02d}"; outdir.mkdir(parents=True, exist_ok=True)
+        # Clips are matched by content (render hash), not position, so inserting or deleting a paragraph
+        # doesn't force everything after it to be re-rendered: old clips are pooled and re-filed.
+        pool = {}
+        for v in man["clips"].get(n, {}).values():
+            f = ROOT / v["f"]
+            if f.exists(): pool[v["rh"]] = (v, f.read_bytes())
+        clips = man["clips"][n] = {}
         # key "0" = the spoken chapter announcement; other keys = paragraph block index
         jobs = [("0", f"Chapter {c['n']}. {c['blocks'][0]['x']}." if c["blocks"][0]["t"] == "h" else f"Chapter {c['n']}.", c["blocks"][0].get("h", ""))]
         jobs += [(str(i), b["x"], b["h"]) for i, b in enumerate(c["blocks"]) if b["t"] == "p"]
-        keep = {j[0] for j in jobs}
-        for stale in [x for x in clips if x not in keep]:
-            (ROOT / clips[stale]["f"]).unlink(missing_ok=True); del clips[stale]
 
         for key, text, th in jobs:
             sents = [prep(s) for s in sentences(text)]
             rh = sha("|".join(sents) + f"|{VOICE}|{SPEED}|{VERSION}")
-            old = clips.get(key)
             fpath = outdir / f"p{int(key):04d}.mp3"
-            if old and old.get("rh") == rh and fpath.exists():
-                old["th"] = th; continue
+            if rh in pool:
+                old, data = pool[rh]
+                fpath.write_bytes(data)
+                clips[key] = {**old, "f": str(fpath.relative_to(ROOT)), "th": th}
+                continue
             if a.limit is not None and done >= a.limit: break
             parts, starts, t = [], [], 0.0
             sr = 24000
@@ -118,6 +124,9 @@ def main():
             done += 1
             mpath.write_text(json.dumps(man, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")   # resumable
             print(f"ch{c['n']} block {key}: {t:.1f}s", flush=True)
+        used = {ROOT / v["f"] for v in clips.values()}
+        for f in outdir.glob("p*.mp3"):
+            if f not in used: f.unlink()
     mpath.write_text(json.dumps(man, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print("done; rendered", done, "clips")
 
