@@ -2,7 +2,7 @@
 // Spoiler-aware (a sentence only unlocks wiki facts once its paragraph is complete),
 // term links still work, and it stays in step with the narrator.
 import { get, set } from "./store.js";
-import { chapter, linkParagraph, advance, splitSentences } from "./data.js";
+import { chapter, linkParagraph, advance, splitSentences, verseStarts } from "./data.js";
 import * as A from "./audio.js";
 
 const el = document.getElementById("focus");
@@ -27,7 +27,7 @@ function build(n) {
     else if (b.t === "h") out.push({ type: "head", p: i, text: b.x });
     else {
       const ss = splitSentences(b.x);
-      ss.forEach((s, k) => out.push({ type: "s", p: i, k, last: k === ss.length - 1, html: linkParagraph(s, n, i, seen) }));
+      ss.forEach((s, k) => out.push({ type: "s", p: i, k, v: verseStarts(n)[i] + k, last: k === ss.length - 1, html: linkParagraph(s, n, i, seen) }));
     }
   });
   out.push({ type: "end", p: c.blocks.length - 1 });
@@ -59,7 +59,7 @@ function paint() {
   if (it.type === "title") {
     card.innerHTML = `<div class="f-kicker">Chapter ${st.n}</div><h1>${esc(c.title)}</h1><p class="f-hint">Tap, swipe or press space to read one sentence at a time</p>`;
   } else if (it.type === "s") {
-    card.innerHTML = `<p class="f-sentence" data-i="${it.p}">${it.html}</p>`;
+    card.innerHTML = (get().bible ? `<div class="f-ref">${st.n}:${it.v}</div>` : "") + `<p class="f-sentence" data-i="${it.p}">${it.html}</p>`;
   } else if (it.type === "br") {
     card.innerHTML = `<div class="f-ornament" aria-label="Scene break">◆ ◆ ◆</div>`;
   } else if (it.type === "head") {

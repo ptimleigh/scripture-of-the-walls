@@ -37,7 +37,18 @@ export function splitSentences(text) {
   return parts.map((x) => x.trim()).filter(Boolean);
 }
 
-export const chapter = (n) => book.chapters.find((c) => c.n === n);
+/** Bible mode: every sentence is a "verse", numbered from 1 within its chapter. Returns the first verse number of each paragraph. */
+const verseCache = new Map();
+export function verseStarts(n) {
+  if (!verseCache.has(n)) {
+    let v = 1; const starts = [];
+    chapter(n).blocks.forEach((b, i) => { if (b.t === "p") { starts[i] = v; v += splitSentences(b.x).length; } });
+    verseCache.set(n, starts);
+  }
+  return verseCache.get(n);
+}
+
+export const chapter = (n) => book.chapters.find((c) => c.n === n); book.chapters.find((c) => c.n === n);
 
 /* ---------- spoiler gating ---------- */
 const unlocked = (ch, p) => !get().shield || posVal(ch, p) <= posVal(get().frontier.ch, get().frontier.p);
@@ -76,13 +87,16 @@ export function linkParagraph(text, ch, p, seen) {
     if (!live) continue;
     const repeat = seen.has(e.id);
     seen.add(e.id);
-    // A button is an atomic inline, so browsers may wrap right after an opening quote: “ / Shabin.”
-    // Keep the quote and the name together in a no-wrap span.
+    // A button is an atomic inline, so browsers may wrap right before or after it: “ / Shabin   or   Walls / ,
+    // Keep an adjoining opening quote and trailing punctuation attached in a no-wrap span.
     let pre = text.slice(last, m.index), q = "";
     if (/["“‘'(\[]$/.test(pre)) { q = pre.slice(-1); pre = pre.slice(0, -1); }
-    const btn = `<button class="term${repeat ? " repeat" : ""}" type="button"${repeat ? ' tabindex="-1"' : ""} data-entry="${e.id}">${esc(text.slice(m.index, m.index + m[0].length))}</button>`;
-    out += esc(pre) + (q ? `<span class="nb">${esc(q)}${btn}</span>` : btn);
-    last = m.index + m[0].length;
+    const end = m.index + m[0].length;
+    const post = (/^[,.;:!?\u2026\u201d\u2019"')\]]+/.exec(text.slice(end)) || [""])[0];
+    const btn = `<button class="term${repeat ? " repeat" : ""}" type="button"${repeat ? ' tabindex="-1"' : ""} data-entry="${e.id}">${esc(text.slice(m.index, end))}</button>`;
+    out += esc(pre) + (q || post ? `<span class="nb">${esc(q)}${btn}${esc(post)}</span>` : btn);
+    last = end + post.length;
+    linkRx.lastIndex = last;
   }
   return emHtml(out + esc(text.slice(last)));
 }

@@ -193,3 +193,9 @@ details.previously p { margin: .6rem 0 0; font-family: var(--read-font); }
 .tour-btns { display: flex; align-items: center; gap: .5rem; }
 .tour-btns .spacer { flex: 1; }
 .nb { white-space: nowrap; }
+
+/* Bible mode (visual only) */
+.prose.bible p { text-indent: 0; }
+.prose .vn { font-size: .58em; vertical-align: super; line-height: 0; color: var(--accent); font-weight: 700; margin: 0 .22em 0 .12em; user-select: none; }
+.prose .cn { float: left; font-size: 3.1em; line-height: .82; font-weight: 700; color: var(--accent); margin: .06em .12em 0 0; user-select: none; }
+.f-ref { color: var(--accent); font-size: .8rem; letter-spacing: .12em; text-align: center; margin-bottom: .8rem; }

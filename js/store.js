@@ -10,6 +10,7 @@ const defaults = {
   last: { ch: 1, p: 0 },    // where to resume reading
   bookmarks: [],            // [{ ch, p, h }]  h = paragraph fingerprint, so a bookmark survives edits
   tour: false,              // first-run walkthrough completed
+  bible: false,             // Bible mode: chapter and verse numbers (visual only)
   recorded: true,           // use recorded narration where available
   rate: 1, voice: "", pron: true, autoadvance: true, autoscroll: true,
 };
