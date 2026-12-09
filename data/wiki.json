@@ -1478,6 +1478,7 @@
    "see": [
     "scripture-of-beginning",
     "scripture-of-prophets",
+    "scripture-of-sufferings",
     "oral-tradition",
     "clay-tablets"
    ],
@@ -1625,6 +1626,27 @@
      "cue": "Tablet thirty-two",
      "text": "Tablet thirty-two: “By the hand of Durun’s son will the darkness be slain, and by Orun’s voice you will know him… follower of the light… emancipator of the Shamori.”",
      "p": 65
+    }
+   ]
+  },
+  {
+   "id": "scripture-of-sufferings",
+   "name": "Scripture of Sufferings",
+   "type": "scripture",
+   "aliases": [
+    "Scripture of Sufferings"
+   ],
+   "pron": "",
+   "see": [
+    "scripture",
+    "hudashahar"
+   ],
+   "layers": [
+    {
+     "ch": 4,
+     "cue": "As it says in the Scripture of Sufferings",
+     "text": "Quoted by Hudashahar to explain why curses come with faults: “Doubt dims our vision, and blindness is the result of our darkness.”",
+     "p": 73
     }
    ]
   },

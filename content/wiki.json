@@ -530,7 +530,7 @@
       "type": "scripture",
       "aliases": ["Scriptures", "Scripture", "scriptures"],
       "pron": "",
-      "see": ["scripture-of-beginning", "scripture-of-prophets", "oral-tradition", "clay-tablets"],
+      "see": ["scripture-of-beginning", "scripture-of-prophets", "scripture-of-sufferings", "oral-tradition", "clay-tablets"],
       "layers": [
         {"ch": 1, "cue": "Our world began in darkness", "text": "The sacred texts, recited aloud and copied down by scribes. Individual scriptures have names, like the Scripture of Beginning."},
         {"ch": 1, "cue": "tablet seven, line eighteen", "text": "Scriptures are quoted by name, tablet and line number."},
@@ -586,6 +586,17 @@
         {"ch": 2, "cue": "This scripture starts with a warning", "text": "Begins with a warning against worshipping foreign gods; the people who ignored it were punished by a “great hunter”. It promises safety within the Walls and prey-hood outside them."},
         {"ch": 2, "cue": "Tablet six", "text": "Tablet six: when the people cry out for a victor, on the morrow, when the sun stands at its height over Durun, he will go forth to slay the darkness."},
         {"ch": 2, "cue": "Tablet thirty-two", "text": "Tablet thirty-two: “By the hand of Durun’s son will the darkness be slain, and by Orun’s voice you will know him… follower of the light… emancipator of the Shamori.”"}
+      ]
+    },
+    {
+      "id": "scripture-of-sufferings",
+      "name": "Scripture of Sufferings",
+      "type": "scripture",
+      "aliases": ["Scripture of Sufferings"],
+      "pron": "",
+      "see": ["scripture", "hudashahar"],
+      "layers": [
+        {"ch": 4, "cue": "As it says in the Scripture of Sufferings", "text": "Quoted by Hudashahar to explain why curses come with faults: “Doubt dims our vision, and blindness is the result of our darkness.”"}
       ]
     },
     {
