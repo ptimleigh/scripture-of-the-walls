@@ -21,10 +21,11 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 VOICE, SPEED, NAME_SPEED, VERSION = "af_heart", 0.95, 0.85, 1      # bump VERSION to force a full re-render
 
 # Must match splitSentences() in js/data.js exactly (verified by tools/check_sentences.js).
-SPLIT = regex.compile(r"(?<=[.!?…][\"”’')\]]*)\s+(?=[\"“‘'(]?[A-Z“])")
+SPLIT = regex.compile(r"(?<=[.!?…][\"”’')\]_]*)\s+(?=[\"“‘'(_]*[A-Z“])")
 def sentences(text):
     return [x.strip() for x in SPLIT.split(text) if x.strip()]
 
+EM = re.compile(r"(?<!\w)_(?=\S)([^_\n]+?)(?<=\S)_(?!\w)")
 def sha(s): return hashlib.sha1(s.encode("utf-8")).hexdigest()[:12]
 def norm(s): return s.replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
 
@@ -45,7 +46,7 @@ def make_prep(wiki):
         if sp != target:
             rules.append((re.compile(r"(?<![\w'])" + re.escape(norm(target)) + r"(?!\w)"), sp))
     def prep(t):
-        t = norm(t)
+        t = EM.sub(r"\1", norm(t))   # italics are for the page; the voice just reads the words
         t = re.sub(r"\*{2,}ing", "bleeping", t); t = re.sub(r"\*{2,}", "bleep", t)
         t = re.sub(r"\s*\n\s*", " ", t)
         for rx, sp in rules: t = rx.sub(sp, t)

@@ -22,6 +22,10 @@ def norm(s):
     return (s.replace("’", "'").replace("‘", "'")
              .replace("“", '"').replace("”", '"').replace(" ", " "))
 
+EM = re.compile(r"(?<!\w)_(?=\S)([^_\n]+?)(?<=\S)_(?!\w)")   # italics are written _like this_
+def plain(x):
+    return EM.sub(r"\1", x)
+
 def alias_regex(aliases):
     parts = sorted({norm(a) for a in aliases}, key=len, reverse=True)
     return re.compile(r"(?<![\w'])(?:" + "|".join(re.escape(p) for p in parts) + r")(?!\w)")
@@ -68,7 +72,7 @@ def main():
             return 0
         cue_n = norm(cue)
         for i, b in enumerate(c["blocks"]):
-            if b["t"] != "br" and cue_n in norm(b["x"]):
+            if b["t"] != "br" and cue_n in norm(plain(b["x"])):
                 return i
         errors.append(f"{where}: cue not found in chapter {ch}: {cue!r}")
         return 0
@@ -90,7 +94,7 @@ def main():
         first = None
         for c in chapters:
             for i, b in enumerate(c["blocks"]):
-                if b["t"] == "p" and rx.search(norm(b["x"])):
+                if b["t"] == "p" and rx.search(norm(plain(b["x"]))):
                     first = (c["n"], i)
                     break
             if first:

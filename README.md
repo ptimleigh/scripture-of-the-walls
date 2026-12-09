@@ -23,7 +23,7 @@ To publish: upload the folder to any static host (GitHub Pages, Netlify, Cloudfl
 
 ## Updating content
 
-1. **Chapters**: put text in `content/chapters/NN.md` (blank line between paragraphs; `## Title` for the chapter title; `* * *` for scene breaks).
+1. **Chapters**: put text in `content/chapters/NN.md` (blank line between paragraphs; `## Title` for the chapter title; `* * *` for scene breaks; `_italics_` for emphasis, shown on the page but not changing the voice).
 2. **Wiki**: edit `content/wiki.json`. Each entry has `layers`; each layer has a `cue`, an exact phrase from the chapter where that fact is first revealed. The app shows the layer only after the reader reaches that paragraph.
 3. Run `python3 tools/build.py`. It regenerates `data/*.json` and **checks** that every cue exists that no entry would link before it's introduced, and that no wiki or timeline text **names something the reader hasn't met yet** (`LEAK` warnings: fix every one).
 4. Commit `content/` and `data/`.

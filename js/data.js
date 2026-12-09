@@ -33,7 +33,7 @@ export async function load() {
  *  split inside a quote that continues ("I'm sorry," she said.). Used by Focus mode AND narration
  *  so the two stay in step. */
 export function splitSentences(text) {
-  const parts = text.split(/(?<=[.!?\u2026]["\u201d\u2019')\]]*)\s+(?=["\u201c\u2018'(]?[A-Z\u201c])/);
+  const parts = text.split(/(?<=[.!?\u2026]["\u201d\u2019')\]_]*)\s+(?=["\u201c\u2018'(_]*[A-Z\u201c])/);
   return parts.map((x) => x.trim()).filter(Boolean);
 }
 
@@ -56,8 +56,16 @@ export function advance(ch, p) {
 /** Returns HTML for a paragraph with every mention of a known term linked.
  *  `seen` is a Set shared across the chapter: the first mention is styled strongly, repeats lightly.
  *  Only entries already introduced by this paragraph are linked, so a link never points at a locked entry. */
+// Italics are written _like this_ in the chapter files. Swap the markers for private-use characters (same
+// length, so positions line up and "_" doesn't count as a word character), then to <em> after escaping.
+const EM_RX = /(?<!\w)_(?=\S)([^_\n]+?)(?<=\S)_(?!\w)/g;
+const markEm = (s) => s.replace(EM_RX, "\uE000$1\uE001");
+const emHtml = (s) => s.replace(/\uE000/g, "<em>").replace(/\uE001/g, "</em>");
+export const stripEm = (s) => s.replace(EM_RX, "$1");
+
 export function linkParagraph(text, ch, p, seen) {
-  if (get().terms === "off") return esc(text);     // "Off" = plain text, no help links at all
+  text = markEm(text);
+  if (get().terms === "off") return emHtml(esc(text));     // "Off" = plain text, no help links at all
   const t = norm(text);
   let out = "", last = 0, m;
   linkRx.lastIndex = 0;
@@ -72,7 +80,7 @@ export function linkParagraph(text, ch, p, seen) {
       `<button class="term${repeat ? " repeat" : ""}" type="button"${repeat ? ' tabindex="-1"' : ""} data-entry="${e.id}">${esc(text.slice(m.index, m.index + m[0].length))}</button>`;
     last = m.index + m[0].length;
   }
-  return out + esc(text.slice(last));
+  return emHtml(out + esc(text.slice(last)));
 }
 
 /** Entries mentioned in a chapter that the reader has already met. */
@@ -80,7 +88,7 @@ export function entriesInChapter(n) {
   const c = chapter(n), found = new Map();
   c.blocks.forEach((b, i) => {
     if (b.t !== "p") return;
-    const t = norm(b.x); let m; linkRx.lastIndex = 0;
+    const t = norm(markEm(b.x)); let m; linkRx.lastIndex = 0;
     while ((m = linkRx.exec(t))) {
       const e = aliasMap.get(m[0]);
       if (!found.has(e.id) && posVal(e.layers[0].ch, e.layers[0].p) <= posVal(n, i)) found.set(e.id, e);
@@ -112,7 +120,7 @@ export function narrationText(raw) {
       return sp === target ? null : [new RegExp("(?<![\\w'])" + reEsc(norm(target)) + "(?!\\w)", "g"), sp];
     }).filter(Boolean);
   }
-  let t = norm(raw).replace(/\*{2,}ing/g, "bleeping").replace(/\*{2,}/g, "bleep").replace(/\s*\n\s*/g, " ");
+  let t = norm(stripEm(raw)).replace(/\*{2,}ing/g, "bleeping").replace(/\*{2,}/g, "bleep").replace(/\s*\n\s*/g, " ");
   if (get().pron) for (const [rx, say] of pronRules) t = t.replace(rx, say);
   return t;
 }
