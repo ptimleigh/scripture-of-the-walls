@@ -5,6 +5,7 @@ import { book, wiki, TYPES, chapter, linkParagraph, entryVisible, visibleLayers,
 import * as A from "./audio.js";
 import * as F from "./focus.js";
 import * as Tour from "./tour.js";
+import * as PDF from "./pdf.js";
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -92,6 +93,52 @@ function paraAction(act, ch, p) {
 }
 function goBookmark(ch, p) { set({ last: { ch, p } }); if (location.hash === `#/read/${ch}`) route(); else location.hash = `#/read/${ch}`; }
 
+/* ---------------- printable PDF ---------------- */
+function pdfSheet() {
+  const o = { chapters: book.chapters.map((c) => c.n), paper: PDF.paperGuess(), layout: "pages", sides: "double", verses: !!get().bible };
+  const radio = (name, opts) => opts.map(([v, label]) => `<label class="opt"><input type="radio" name="pdf-${name}" value="${v}" ${o[name] === v ? "checked" : ""}> ${label}</label>`).join("");
+  openSheet(`<h2 id="sheet-title">Printable PDF</h2>
+    <p class="muted small">Makes a book-style PDF on your device, nothing is uploaded.</p>
+    <fieldset class="pdf-f"><legend>Chapters</legend>
+      ${book.chapters.map((c) => `<label class="opt"><input type="checkbox" name="pdf-ch" value="${c.n}" checked> ${c.n}. ${esc(c.title)}</label>`).join("")}</fieldset>
+    <fieldset class="pdf-f"><legend>Paper</legend>${radio("paper", [["letter", "Letter"], ["a4", "A4"]])}</fieldset>
+    <fieldset class="pdf-f"><legend>Layout</legend>${radio("layout", [["pages", "Pages in order"], ["booklet", "Folded booklet"]])}
+      <p class="muted small" id="pdf-lay"></p></fieldset>
+    <fieldset class="pdf-f" id="pdf-sides"><legend>Printing</legend>${radio("sides", [["double", "Both sides"], ["single", "One side"]])}</fieldset>
+    <label class="opt"><input type="checkbox" id="pdf-verses" ${o.verses ? "checked" : ""}> Include verse numbers (Bible mode)</label>
+    <div class="col"><button class="btn" id="pdf-go">Create PDF</button></div>
+    <p class="small muted" id="pdf-msg" role="status"></p>`);
+  const q = (s) => sheetBody.querySelector(s), qa = (s) => [...sheetBody.querySelectorAll(s)];
+  const sync = () => {
+    o.chapters = qa('[name="pdf-ch"]:checked').map((i) => Number(i.value));
+    for (const k of ["paper", "layout", "sides"]) o[k] = q(`[name="pdf-${k}"]:checked`)?.value || o[k];
+    o.verses = q("#pdf-verses").checked;
+    const bk = o.layout === "booklet";
+    q("#pdf-sides").hidden = bk;
+    q("#pdf-lay").textContent = bk
+      ? "Two book pages per sheet, ordered so the sheets nest. Print double-sided, flipping on the short edge, then fold the stack in half."
+      : o.sides === "double" ? "Chapters start on right-hand pages, with margins for the binding." : "Plain pages, one side only.";
+    q("#pdf-go").disabled = !o.chapters.length;
+  };
+  sheetBody.addEventListener("change", sync); sync();
+  q("#pdf-go").onclick = async () => {
+    const msg = q("#pdf-msg"), btn = q("#pdf-go");
+    btn.disabled = true; msg.textContent = "Making your PDF…";
+    try {
+      const r = await PDF.buildPdf(o);
+      const sel = o.chapters.slice().sort((a, b) => a - b);
+      const name = `Scripture of the Walls - ${sel.length === 1 ? "Chapter " + sel[0] : "Chapters " + sel[0] + "-" + sel[sel.length - 1]}${o.layout === "booklet" ? " (booklet)" : ""}.pdf`;
+      const url = URL.createObjectURL(new Blob([r.bytes], { type: "application/pdf" }));
+      const a = Object.assign(document.createElement("a"), { href: url, download: name }); document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      msg.textContent = o.layout === "booklet"
+        ? `Done: ${r.pages} book pages on ${r.sheets} sheets (${r.sheets * 2} printed sides). Print double-sided, flip on the short edge, fold in half.`
+        : `Done: ${r.pages} pages.`;
+    } catch (e) { msg.textContent = e.message || "Something went wrong making the PDF."; }
+    btn.disabled = !o.chapters.length;
+  };
+}
+
 /* ---------------- helpers ---------------- */
 const mins = (w) => Math.max(1, Math.round(w / 200));
 const readState = (n) => { const f = get().frontier; return n < f.ch ? "read" : n === f.ch ? "reading" : ""; };
@@ -135,12 +182,14 @@ function homeView() {
   <ul class="chapter-list">${book.chapters.map((c) => `<li><a href="#/read/${c.n}">${chapterTitle(c)}
     <span class="pill ${readState(c.n) === "reading" ? "on" : ""}">${readState(c.n) || mins(c.words) + " min"}</span></a></li>`).join("")}
     <li><span class="num" style="display:inline-block;padding:.8rem .2rem;color:var(--muted)">More chapters coming…</span></li></ul>
+  <p><button class="chip-btn" id="home-pdf">⬇ Printable PDF</button></p>
   ${bmList()}
   ${recent.length ? `<h2>Recently discovered</h2><div class="related">${recent.map((e) => `<a class="chip-btn" href="#/wiki/${e.id}">${esc(e.name)}</a>`).join("")}</div>` : ""}
   <div class="notice">${get().shield ? "Spoiler shield is <strong>on</strong>: the wiki and timeline only reveal what you’ve reached." : "Spoiler shield is <strong>off</strong>: the wiki shows everything."}
     <a href="#/settings">Change</a></div>`;
   view.querySelectorAll("[data-gob]").forEach((b) => (b.onclick = () => goBookmark(Number(b.dataset.ch), Number(b.dataset.gob))));
   view.querySelectorAll("[data-rmb]").forEach((b) => (b.onclick = () => { toggleBookmark(Number(b.dataset.ch), Number(b.dataset.rmb)); homeView(); }));
+  $("#home-pdf").onclick = pdfSheet;
   $("#home-listen").onclick = () => startListening(f.ch ? lc.n : 1, f.ch && last.ch === lc.n ? last.p : 0);
 }
 
@@ -307,6 +356,7 @@ function settingsView() {
     <div class="field"><label>Try it</label><button class="chip-btn" id="try">▶ Test voice</button></div>
     ${toggle("pron", "Use pronunciation guide", "Say names like Naslayil and Hudashahar the way the wiki spells them.")}
   </details>` : ""}
+  <div class="field"><label>Printable PDF<small>Pick chapters, paper size, and a folded booklet or plain pages.</small></label><button class="chip-btn" id="pdf-open">Make PDF</button></div>
   <div class="field"><label>Walkthrough<small>A quick tour of the reader’s buttons.</small></label><button class="chip-btn" id="tour-again">Replay</button></div>
   <p class="muted small" style="margin-top:2rem">Progress and settings are saved only on this device.</p>`;
   view.querySelectorAll("[data-set]").forEach((b) => b.onclick = () => { set({ [b.dataset.set]: b.dataset.val }); store.applyAppearance(); settingsView(); });
@@ -319,6 +369,7 @@ function settingsView() {
   };
   $("#reset").onclick = () => { if (confirm("Reset your reading progress on this device?")) { set({ frontier: { ch: 0, p: 0 }, last: { ch: 1, p: 0 } }); A.stop(); settingsView(); } };
   $("#voice")?.addEventListener("change", (e) => set({ voice: e.target.value }));
+  $("#pdf-open").onclick = pdfSheet;
   $("#tour-again").onclick = () => { set({ tour: false }); const n = get().last.ch || 1; if (location.hash === `#/read/${n}`) route(); else location.hash = `#/read/${n}`; };
   $("#try")?.addEventListener("click", () => speakOnce("Darashem stepped out of Durun for the first time."));
 }
