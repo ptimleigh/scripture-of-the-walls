@@ -37,16 +37,27 @@ export function splitSentences(text) {
   return parts.map((x) => x.trim()).filter(Boolean);
 }
 
-/** Bible mode: every sentence is a "verse", numbered from 1 within its chapter. Returns the first verse number of each paragraph. */
+/** Bible mode: each chapter file is a "book"; its "chapters" are story segments (scene breaks plus extra split points,
+ *  see content/bible.json); every sentence is a "verse", numbered from 1 in each segment.
+ *  Returns, per paragraph block index, { c: segment number, v: number of its first verse, start: begins a new segment }. */
 const verseCache = new Map();
 export function verseStarts(n) {
   if (!verseCache.has(n)) {
-    let v = 1; const starts = [];
-    chapter(n).blocks.forEach((b, i) => { if (b.t === "p") { starts[i] = v; v += splitSentences(b.x).length; } });
-    verseCache.set(n, starts);
+    const ch = book.chapters.find((x) => x.n === n), segs = new Set(ch.seg || []), out = [];
+    let c = 0, v = 1;
+    ch.blocks.forEach((b, i) => {
+      if (b.t !== "p") return;
+      const start = segs.has(i) || c === 0;
+      if (start) { c++; v = 1; }
+      out[i] = { c, v, start };
+      v += splitSentences(b.x).length;
+    });
+    verseCache.set(n, out);
   }
   return verseCache.get(n);
 }
+/** "Beginning" for "The Scripture of Beginning" */
+export const bookName = (n) => (book.chapters.find((x) => x.n === n)?.title || "").replace(/^The Scripture of /i, "");
 
 export const chapter = (n) => book.chapters.find((c) => c.n === n); book.chapters.find((c) => c.n === n);
 

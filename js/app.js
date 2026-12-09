@@ -76,7 +76,7 @@ function bmResolve(b) {
 const snippet = (ch, p, n = 110) => { const t = chapter(ch).blocks[p].x.replace(/\s+/g, " "); return t.length > n ? t.slice(0, n).replace(/\s\S*$/, "") + "…" : t; };
 function paraSheet(ch, p) {
   const marked = findBm(ch, p) >= 0;
-  openSheet(`<div class="type-tag">Chapter ${ch}${get().bible ? `:${D.verseStarts(ch)[p]}` : ""}</div><h2 id="sheet-title">From here</h2>
+  openSheet(`<div class="type-tag">${get().bible ? `${esc(D.bookName(ch))} ${D.verseStarts(ch)[p].c}:${D.verseStarts(ch)[p].v}` : `Chapter ${ch}`}</div><h2 id="sheet-title">From here</h2>
     <p class="muted small">“${esc(snippet(ch, p))}”</p>
     <div class="col">
       <button class="btn" data-act="listen" data-ch="${ch}" data-p="${p}">▶ Listen from here</button>
@@ -105,7 +105,7 @@ function pdfSheet() {
     <fieldset class="pdf-f"><legend>Layout</legend>${radio("layout", [["pages", "Pages in order"], ["booklet", "Folded booklet"]])}
       <p class="muted small" id="pdf-lay"></p></fieldset>
     <fieldset class="pdf-f" id="pdf-sides"><legend>Printing</legend>${radio("sides", [["double", "Both sides"], ["single", "One side"]])}</fieldset>
-    <label class="opt"><input type="checkbox" id="pdf-verses" ${o.verses ? "checked" : ""}> Include verse numbers (Bible mode)</label>
+    <label class="opt"><input type="checkbox" id="pdf-verses" ${o.verses ? "checked" : ""}> Bible mode: numbered chapters and verses</label>
     <div class="col"><button class="btn" id="pdf-go">Create PDF</button></div>
     <p class="small muted" id="pdf-msg" role="status"></p>`);
   const q = (s) => sheetBody.querySelector(s), qa = (s) => [...sheetBody.querySelectorAll(s)];
@@ -205,8 +205,9 @@ function readerView(n, startP) {
     if (b.t === "h") return `<h2 data-i="${i}">${esc(b.x)}</h2>`;
     const cls = findBm(n, i) >= 0 ? ' class="bm"' : "";
     if (!get().bible) return `<p data-i="${i}"${cls}>${linkParagraph(b.x, n, i, seen)}</p>`;
-    const v0 = D.verseStarts(n)[i];   // Bible mode: number each sentence; verse 1 gets the big chapter numeral
-    return `<p data-i="${i}"${cls}>${D.splitSentences(b.x).map((s, k) => (v0 + k === 1 ? `<span class="cn" aria-hidden="true">${n}</span>` : `<sup class="vn" aria-hidden="true">${v0 + k}</sup>`) + linkParagraph(s, n, i, seen)).join(" ")}</p>`;
+    const vs = D.verseStarts(n)[i];   // Bible mode: number each sentence; verse 1 of each story chapter gets a big numeral
+    const cl = `${vs.start ? "newch" : ""}${findBm(n, i) >= 0 ? " bm" : ""}`.trim();
+    return `<p data-i="${i}"${cl ? ` class="${cl}"` : ""}>${D.splitSentences(b.x).map((s, k) => (vs.v + k === 1 ? `<span class="cn" aria-hidden="true">${vs.c}</span>` : `<sup class="vn" aria-hidden="true">${vs.v + k}</sup>`) + linkParagraph(s, n, i, seen)).join(" ")}</p>`;
   }).join("");
   const prev = chapter(n - 1), next = chapter(n + 1);
   view.innerHTML = `
@@ -218,7 +219,7 @@ function readerView(n, startP) {
     <button class="chip-btn" id="rd-aa" aria-label="Text settings">Aa</button>
     <button class="chip-btn" id="rd-listen" aria-pressed="false">▶ Listen</button>
   </div>
-  <header class="chapter-head"><div class="kicker">Chapter ${n}</div><h1>${esc(c.title)}</h1></header>
+  <header class="chapter-head"><div class="kicker">${get().bible ? "Book" : "Chapter"} ${n}</div><h1>${esc(c.title)}</h1></header>
   ${prev && wiki.chapters[prev.n] ? `<details class="previously"><summary>Previously</summary><p>${esc(wiki.chapters[prev.n].summary)}</p></details>` : ""}
   <article class="prose${get().bible ? " bible" : ""}">${body}</article>
   <nav class="chapter-nav">
@@ -344,7 +345,7 @@ function settingsView() {
   <div class="field"><label>Theme</label>${seg("theme", ["lamplight", "parchment", "night"])}</div>
   <div class="field"><label>Font</label>${seg("font", ["serif", "sans"])}</div>
   <div class="field"><label>Underline names<small>Off turns names into plain text. “In this chapter” still lists everyone.</small></label>${seg("terms", [["all", "every mention"], ["first", "first only"], ["off", "off"]])}</div>
-  ${toggle("bible", "Bible mode", "Chapter and verse numbers, for fun. Every sentence is a verse. The narrator doesn’t read them.")}
+  ${toggle("bible", "Bible mode", "Each chapter becomes a book, split into numbered chapters by scene, with every sentence a verse. For fun: the narrator doesn’t read the numbers.")}
   <h2>Narration</h2>
   ${toggle("recorded", "Use recorded narration", "Uses the narrator voice that comes with the book. Turn off to use your device’s own voice instead.")}
   ${toggle("autoadvance", "Continue to next chapter", "Keep narrating when a chapter ends.")}

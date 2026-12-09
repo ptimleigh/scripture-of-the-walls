@@ -637,6 +637,17 @@
      "x": "“My boy,” said the priest. “We have something of grave importance to discuss.”",
      "h": "6fbd931ec054"
     }
+   ],
+   "seg": [
+    1,
+    6,
+    25,
+    41,
+    58,
+    86,
+    98,
+    115,
+    123
    ]
   },
   {
@@ -1486,6 +1497,15 @@
      "x": "Darashem walked to Kimah, held her by the waist, and kissed her as the night clouds parted and the full moon rose above them.",
      "h": "d6fdbb1fc7df"
     }
+   ],
+   "seg": [
+    1,
+    29,
+    44,
+    62,
+    74,
+    106,
+    133
    ]
   },
   {
@@ -1954,6 +1974,11 @@
      "x": "Yarikha, enraged, slapped and squirmed in the arms of the guard. Her only thought was to reach her brother. She was ready to scratch, gouge, or snap the bones of anyone who kept her from him. She ripped free just as the gates were closing, but the giant stones were already too narrow, tapering the horizon down to nothing. Through the last sliver, Yarikha saw her brother fall to his death. Then the gates locked into place.",
      "h": "f7a3637055c3"
     }
+   ],
+   "seg": [
+    1,
+    33,
+    63
    ]
   },
   {
@@ -2595,6 +2620,14 @@
      "x": "Hanan stopped fighting. He lay on the roof paralyzed as his breathing shortened into quick, thinning gasps. Shabin arranged the flax stalks so they could remain on the roof unseen. Hanan sat up. The accused witches were positioned in front of the city gates, and the two massive slabs slowly creaked open.",
      "h": "846002933f59"
     }
+   ],
+   "seg": [
+    1,
+    21,
+    44,
+    59,
+    82,
+    109
    ]
   }
  ]

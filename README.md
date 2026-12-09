@@ -30,6 +30,10 @@ To publish: upload the folder to any static host (GitHub Pages, Netlify, Cloudfl
 
 `pron` is the respelling shown to readers; `say` is what the narrator voice is fed. **Both are first guesses and need your ear.**
 
+## Bible mode
+
+In Settings, Bible mode treats each chapter file as a "book" (named after its title) and each story segment as a numbered chapter, with every sentence a verse (visual only; the narrator doesn't read them). A new Bible chapter starts at every `* * *` scene break, plus any extra points listed in `content/bible.json` (a phrase from the paragraph that should start one). Verse numbers restart in each chapter. `tools/build.py` resolves the phrases and warns if one no longer matches after an edit.
+
 ## Recorded narration (free Kokoro voice)
 
 Narration is pre-rendered per paragraph with the free, open-source Kokoro voice (`af_heart`) and played from `audio/chNN/pNNNN.mp3`; `data/audio.json` maps each paragraph to its clip, a hash of the text it was made from, and where each sentence starts (so Focus mode follows the voice).

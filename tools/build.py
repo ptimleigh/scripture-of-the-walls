@@ -77,6 +77,21 @@ def main():
         errors.append(f"{where}: cue not found in chapter {ch}: {cue!r}")
         return 0
 
+    # Bible mode: every scene break starts a new "chapter" of the book; content/bible.json adds extra split points
+    extra = json.loads((ROOT / "content" / "bible.json").read_text(encoding="utf-8")) if (ROOT / "content" / "bible.json").exists() else {}
+    for c in chapters:
+        starts, after_break = [], True
+        for i, b in enumerate(c["blocks"]):
+            if b["t"] == "br": after_break = True
+            elif b["t"] == "p":
+                if after_break: starts.append(i)
+                after_break = False
+        for cue in extra.get(str(c["n"]), []):
+            i = resolve(c["n"], cue, f"bible.json ch{c['n']}")
+            if c["blocks"][i]["t"] != "p": errors.append(f"bible.json ch{c['n']}: {cue!r} is not inside a paragraph")
+            starts.append(i)
+        c["seg"] = sorted(set(starts))
+
     ids = set()
     for e in wiki["entries"]:
         if e["id"] in ids:

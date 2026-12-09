@@ -1,7 +1,7 @@
 // Printable PDF: a title page and the chosen chapters, set in Times, either as plain pages or imposed
 // as a folded booklet (two book pages per sheet, ordered so the sheets nest and fold into a book).
 // Runs entirely in the browser with pdf-lib (js/vendor), loaded only when someone asks for a PDF.
-import { chapter, book, splitSentences, verseStarts } from "./data.js";
+import { chapter, book, splitSentences, verseStarts, bookName } from "./data.js";
 
 const PAPER = { letter: [612, 792], a4: [595.28, 841.89] };
 
@@ -91,12 +91,12 @@ export async function buildPdf(opts) {
   // Turn one paragraph (with _italics_ and optional verse numbers) into words
   const wordsFor = (b, ch, i) => {
     const words = [], sents = opts.verses ? splitSentences(b.x) : [b.x];
-    const v0 = opts.verses ? verseStarts(ch)[i] : 0;
+    const vs = opts.verses ? verseStarts(ch)[i] : null;
     sents.forEach((sent, k) => {
       let glueNext = false, prevTrail = true;
       if (opts.verses) {
-        const v = v0 + k;
-        words.push(mkWord([v === 1 ? { t: String(ch), f: "b", s: page.size * 1.5, pad: 3 } : { t: String(v), f: "b", s: page.size * 0.62, raise: page.size * 0.38, pad: 1.5 }]));
+        const v = vs.v + k;
+        words.push(mkWord([v === 1 ? { t: String(vs.c), f: "b", s: page.size * 1.5, pad: 3 } : { t: String(v), f: "b", s: page.size * 0.62, raise: page.size * 0.38, pad: 1.5 }]));
         glueNext = true;
       }
       for (const run of italicRuns(sent)) {
@@ -148,7 +148,7 @@ export async function buildPdf(opts) {
     newPage();
     const heading = c.blocks[0]?.t === "h" ? c.blocks[0].x : `Chapter ${n}`;
     y -= page.size * 3;
-    const label = `CHAPTER ${n}`;
+    const label = opts.verses ? `BOOK ${n}` : `CHAPTER ${n}`;
     const track = 3, lw = [...label].reduce((s, ch) => s + width(ch, "r", 9) + track, -track);
     let lx = marginL(pageNo()) + (textW - lw) / 2;
     for (const ch of label) { text(ch, lx, y, "r", 9); lx += width(ch, "r", 9) + track; }
@@ -164,6 +164,7 @@ export async function buildPdf(opts) {
     let firstInSection = true;
     c.blocks.forEach((b, i) => {
       if (i === 0 && b.t === "h") return;
+      if (b.t === "br" && opts.verses) { firstInSection = true; return; }   // Bible mode: the chapter numeral marks the break
       if (b.t === "br") {
         if (y - page.lead * 3 < page.bottom) newPage();
         y -= page.lead * 1.1;
@@ -174,6 +175,10 @@ export async function buildPdf(opts) {
         if (y - page.lead * 4 < page.bottom) newPage();
         y -= page.lead * 0.8; const t = clean(b.x);
         text(t, marginL(pageNo()) + (textW - width(t, "b", page.size)) / 2, y - page.lead, "b", page.size); y -= page.lead * 1.8; firstInSection = true; return;
+      }
+      if (opts.verses && verseStarts(n)[i].start && i > c.blocks.findIndex((x) => x.t === "p")) {   // new numbered chapter: a little air
+        if (y - page.lead * 4 < page.bottom) newPage(); else y -= page.lead * 1.1;
+        firstInSection = true;
       }
       const lines = wrap(wordsFor(b, n, i), textW, firstInSection ? 0 : page.size * 1.5);
       firstInSection = false;

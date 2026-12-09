@@ -1,0 +1,19 @@
+{
+  "_about": "Bible mode: each chapter file is a 'book'; its 'chapters' start at every scene break, plus these extra split points. Each entry is a phrase from the paragraph that should START a new Bible chapter.",
+  "1": [
+    "In a stroke of poor timing",
+    "This is a great lesson, Father",
+    "The two made their way to Kimah’s cart",
+    "As alone time goes",
+    "Just then, Chief Priest Hudashahar interrupted",
+    "Just then, Darashem’s eyes began to glow"
+  ],
+  "2": [
+    "The elderly chief scribe shuffled back into the anteroom",
+    "What does any of this have to do with Darashem"
+  ],
+  "4": [
+    "Last in line, an older woman",
+    "Shabin was eager to leave the temple"
+  ]
+}

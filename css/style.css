@@ -206,3 +206,5 @@ details.previously p { margin: .6rem 0 0; font-family: var(--read-font); }
 .pdf-f[hidden] { display: none; }
 .opt { display: flex; gap: .5rem; align-items: center; padding: .25rem 0; }
 .opt input { width: 1.1rem; height: 1.1rem; }
+.prose.bible hr { display: none; }
+.prose.bible p.newch { margin-top: 1.7em; }
