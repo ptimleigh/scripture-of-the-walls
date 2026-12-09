@@ -270,8 +270,10 @@ function textSheet() {
     <div class="field"><label for="q-size">Size</label><input id="q-size" type="range" min="0.9" max="1.7" step="0.05" value="${s.size}"></div>
     <div class="field"><label>Theme</label><div class="seg">${["lamplight", "parchment", "night"].map((t) => `<button class="chip-btn" data-theme="${t}" aria-pressed="${s.theme === t}">${t}</button>`).join("")}</div></div>
     <div class="field"><label>Font</label><div class="seg">${["serif", "sans"].map((t) => `<button class="chip-btn" data-font="${t}" aria-pressed="${s.font === t}">${t}</button>`).join("")}</div></div>
-    <div class="field"><label>Underline names</label><div class="seg">${[["all", "every mention"], ["first", "first only"], ["off", "off"]].map(([v, l]) => `<button class="chip-btn" data-terms="${v}" aria-pressed="${s.terms === v}">${l}</button>`).join("")}</div></div>`);
+    <div class="field"><label>Underline names</label><div class="seg">${[["all", "every mention"], ["first", "first only"], ["off", "off"]].map(([v, l]) => `<button class="chip-btn" data-terms="${v}" aria-pressed="${s.terms === v}">${l}</button>`).join("")}</div></div>
+    <div class="field"><label for="q-bible">Bible mode<small>Numbered chapters and verses, for fun.</small></label><input id="q-bible" type="checkbox" ${s.bible ? "checked" : ""}></div>`);
   $("#q-size").oninput = (e) => { set({ size: Number(e.target.value) }); store.applyAppearance(); };
+  $("#q-bible").onchange = (e) => { set({ bible: e.target.checked }); if (ctx.readerCh) readerView(ctx.readerCh, ctx.topIndex); textSheet(); };
   sheetBody.querySelectorAll("[data-theme]").forEach((b) => b.onclick = () => { set({ theme: b.dataset.theme }); store.applyAppearance(); textSheet(); });
   sheetBody.querySelectorAll("[data-terms]").forEach((b) => b.onclick = () => {
     set({ terms: b.dataset.terms }); store.applyAppearance();
