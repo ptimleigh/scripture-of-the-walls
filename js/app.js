@@ -158,13 +158,11 @@ function bmList() {
 }
 function homeView() {
   const f = get().frontier, last = get().last, lc = chapter(last.ch) || chapter(1);
-  const rings = [30, 60, 90, 120, 150, 180].map((r) => `<circle cx="200" cy="200" r="${r}"/>`).join("");
   const recent = f.ch ? wiki.entries.filter(entryVisible)
     .sort((a, b) => (b.layers[0].ch * 1e5 + b.layers[0].p) - (a.layers[0].ch * 1e5 + a.layers[0].p)).slice(0, 6) : [];
   view.className = "";
   view.innerHTML = `
   <header class="hero">
-    <svg class="rings" viewBox="0 0 400 400" aria-hidden="true">${rings}</svg>
     <div class="eyebrow">A work in progress</div>
     <h1>Scripture of the Walls</h1>
     <p>Read it. Listen to it. And never lose the thread: the companion wiki only knows what you’ve read.</p>

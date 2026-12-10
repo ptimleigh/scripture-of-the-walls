@@ -61,9 +61,14 @@ button { cursor: pointer; }
 @media (max-width: 520px) { #pl-sleep { display: none; } }
 
 /* Home */
-.hero { position: relative; text-align: center; padding: 2.4rem 0 1.6rem; overflow: hidden; }
-.hero svg.rings { position: absolute; inset: 50% auto auto 50%; transform: translate(-50%, -50%); width: min(120vw, 40rem); opacity: .22; pointer-events: none; }
-.hero svg.rings circle { fill: none; stroke: var(--accent); stroke-width: 1.2; }
+.hero { position: relative; text-align: center; padding: 3.2rem 1rem 2.4rem; overflow: hidden; border-radius: 16px; min-height: 17rem; display: flex; flex-direction: column; justify-content: center;
+  background: radial-gradient(ellipse at 50% 45%, color-mix(in srgb, var(--bg3) 70%, var(--bg)), var(--bg2) 75%); border: 1px solid var(--line); }
+/* The Walls: courses of stone, with a sun-and-moon sigil and wedge-script carved into them (tools/make_hero.py). Both are masks, so every theme colours them. */
+.hero::before, .hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; -webkit-mask-size: cover; mask-size: cover; -webkit-mask-position: center; mask-position: center; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+.hero::before { background: var(--text); opacity: .2; -webkit-mask-image: url(hero-wall.svg); mask-image: url(hero-wall.svg); }
+.hero::after { background: var(--accent); opacity: .5; -webkit-mask-image: url(hero-sigil.svg); mask-image: url(hero-sigil.svg); }
+.hero > * { position: relative; z-index: 1; }
+.hero h1, .hero .eyebrow, .hero p { text-shadow: 0 1px 14px var(--bg), 0 0 3px var(--bg); }
 .hero .eyebrow { letter-spacing: .3em; text-transform: uppercase; font-size: .72rem; color: var(--muted); }
 .hero h1 { position: relative; font-size: clamp(2rem, 8vw, 3.2rem); margin: .3rem 0; letter-spacing: .02em; }
 .hero p { position: relative; color: var(--muted); max-width: 28rem; margin: .4rem auto 0; font-family: var(--read-font); font-style: italic; }
