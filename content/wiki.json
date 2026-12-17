@@ -850,7 +850,7 @@
     },
     {
      "ch": 5,
-     "cue": "Emuna toddled right past",
+     "cue": "Emuna calmly toddled past",
      "text": "Carries Balaam to the city and walks past the Naslayil without either paying attention. A female donkey: a jenny."
     }
    ]
@@ -1492,6 +1492,11 @@
      "ch": 1,
      "cue": "Scripture of Mandates",
      "text": "Abdishem quotes it: “And my word is to be preserved throughout the ages. May no man deform it. So says Orun, our Keeper.”"
+    },
+    {
+     "ch": 5,
+     "cue": "The Scripture of Mandates says it’s an abomination",
+     "text": "Yarikha says it calls witchcraft an abomination."
     }
    ]
   },
@@ -2037,8 +2042,8 @@
    "layers": [
     {
      "ch": 5,
-     "cue": "The Scripture of Judgment is clear",
-     "text": "Yarikha says it states that witchcraft is disobedience and an abomination, and that the Naslayil is a result of the city’s darkness."
+     "cue": "The Scripture of Judgment says that witchcraft is disobedience",
+     "text": "Yarikha says it states that witchcraft is disobedience, and that the Naslayil is a result of the city’s darkness."
     }
    ]
   },
