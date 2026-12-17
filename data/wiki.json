@@ -2164,6 +2164,7 @@
    "id": "hauron",
    "name": "Hauron",
    "type": "being",
+   "learn": "https://en.wikipedia.org/wiki/Hauron",
    "aliases": [
     "Hauron"
    ],
@@ -2186,6 +2187,7 @@
    "id": "resheph",
    "name": "Resheph",
    "type": "being",
+   "learn": "https://en.wikipedia.org/wiki/Resheph",
    "aliases": [
     "Resheph"
    ],
@@ -2207,6 +2209,7 @@
    "id": "asherah",
    "name": "Asherah",
    "type": "being",
+   "learn": "https://en.wikipedia.org/wiki/Asherah",
    "aliases": [
     "Asherah"
    ],
