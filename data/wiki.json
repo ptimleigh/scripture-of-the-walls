@@ -11,6 +11,9 @@
   },
   "4": {
    "summary": "Two days of mourning. The king, shaken, is persuaded by Hudashahar that the tragedy proves enemies of the Temple are at work inside the Walls. Yarikha, imagining herself killing the Naslayil, struggles to rouse her grief-stricken mother; Kimah stays and works with the farm hands. At the temple’s weekly gate for the afflicted, Hudashahar hears petitions while Shabin and his father keep the record."
+  },
+  "5": {
+   "summary": "Five accused witches, including Ishara, are banished beyond the Wall. A Naslayil kills one, but Ishara saves a boy and hides in shadow. Yarikha refuses to shelter Hanan. Hudashahar sends the beast back from the tower, and a half-conscious Balaam, brought in by Kelivna, needs to reach the city’s god."
   }
  },
  "entries": [
@@ -92,6 +95,12 @@
      "cue": "Yarikha woke up in her parents",
      "text": "In the days after, she keeps the household moving and tries to pull her mother out of bed. She imagines herself defeating the Naslayil over and over.",
      "p": 21
+    },
+    {
+     "ch": 5,
+     "cue": "Yarikha set up another log",
+     "text": "Chopping firewood for Ashamora, learning to do it as her brother once did. Tells Hanan she can’t help the son of a witch, since witchcraft is disobedience and “that’s what killed my family.”",
+     "p": 82
     }
    ]
   },
@@ -283,6 +292,18 @@
      "cue": "Hanan called out for his mother",
      "text": "Hidden on a rooftop by Shabin, he watches his mother dragged before the king.",
      "p": 124
+    },
+    {
+     "ch": 5,
+     "cue": "Hanan, unable to scream for his mother",
+     "text": "Watches his mother’s banishment from a rooftop with Shabin, and sees her protective rituals work.",
+     "p": 34
+    },
+    {
+     "ch": 5,
+     "cue": "Shabin and Hanan found Yarikha",
+     "text": "Needs somewhere to hide from the guards. Yarikha refuses to help him because of his mother’s witchcraft.",
+     "p": 88
     }
    ]
   },
@@ -336,6 +357,12 @@
      "cue": "both serving as temple scribes",
      "text": "Sits behind the chief priest with his father, recording each petitioner’s affliction and whether an offering was paid.",
      "p": 59
+    },
+    {
+     "ch": 5,
+     "cue": "Shabin and Hanan found Yarikha",
+     "text": "Tries to find a hiding place for Hanan and reminds Yarikha that the Scriptures say far more about mercy than shunning.",
+     "p": 88
     }
    ]
   },
@@ -463,6 +490,18 @@
      "cue": "umbral agents in our midst",
      "text": "After the disaster, argues that the loss proves enemies of the Temple are at work within the Walls, and that the “witches” should not be tolerated. He urges the king to take decisive action.",
      "p": 12
+    },
+    {
+     "ch": 5,
+     "cue": "These five apostates stand accused",
+     "text": "Presides over the banishment of five accused “witches,” arguing that the deaths of Gilshem and Darashem prove the city must punish false worship. Holds up Ishara’s amulets to make his case and quietly tells her “This will not end with you.”",
+     "p": 1
+    },
+    {
+     "ch": 5,
+     "cue": "only one point in the city that is higher than the Walls",
+     "text": "Alone enters the temple tower. Burns coal, bone and mandrake in the silver bowl and whispers “Ezib šunūti,” and the Naslayil retreats.",
+     "p": 111
     }
    ]
   },
@@ -565,6 +604,12 @@
      "cue": "That’s a Zeli",
      "text": "Is the first to recognize what the Naslayil does to its victims, and fears each banished Shamori feeds the growing Zeli threat.",
      "p": 84
+    },
+    {
+     "ch": 5,
+     "cue": "Kelivna, escorted by a chaperone",
+     "text": "Runs to the gate in horror at the banishment, and the king shakes his head when she looks to him. She later makes the guards admit Balaam, and urges him to leave the city before nightfall.",
+     "p": 4
     }
    ]
   },
@@ -774,6 +819,18 @@
      "cue": "Hanan called out for his mother",
      "text": "One of the five accused witches the guards bring before the king at the city gates.",
      "p": 124
+    },
+    {
+     "ch": 5,
+     "cue": "What crime, again?",
+     "text": "Banished with four others for “witchcraft.” She says she does counter curses to help people suffering from curses, and suspects Hudashahar benefits from the curses.",
+     "p": 9
+    },
+    {
+     "ch": 5,
+     "cue": "Ishara pulled the boy back",
+     "text": "Shielded by her silver moon amulet when the Naslayil’s fire hit, she saves a young boy, kills one of the oxen with Gilshem’s khopesh, and marks both their foreheads with blood and a falcon symbol. Reciting “Gatherer, healer. Tether night,” she turns dark and translucent and hides from the beast, then walks off into the wilderness.",
+     "p": 50
     }
    ]
   },
@@ -847,6 +904,12 @@
      "cue": "For young Balaam, the worst part",
      "text": "A week into the journey, nearly out of food and water, still following a palm tree that never gets closer.",
      "p": 44
+    },
+    {
+     "ch": 5,
+     "cue": "The sound of hooves against the dirt",
+     "text": "Arrives at the gates on Emuna, dehydrated and unconscious, asking for “the god of this city.” Kelivna talks the guards into letting him in. Is warned that he’ll be trapped if he stays after dark, but needs to deliver his message to the god in person.",
+     "p": 70
     }
    ]
   },
@@ -886,6 +949,12 @@
      "cue": "I don’t think that’s such a good idea, Balaam",
      "text": "She can talk. She keeps steering Balaam away from strangers on the road.",
      "p": 50
+    },
+    {
+     "ch": 5,
+     "cue": "Emuna toddled right past",
+     "text": "Carries Balaam to the city and walks past the Naslayil without either paying attention. A female donkey: a jenny.",
+     "p": 70
     }
    ]
   },
@@ -974,6 +1043,12 @@
      "cue": "Orun was still protecting him beyond the wall",
      "text": "Darashem finds his protection holds beyond the Walls: the Naslayil’s black fire reflects off an invisible barrier around him.",
      "p": 69
+    },
+    {
+     "ch": 5,
+     "cue": "Who is the figure on this amulet",
+     "text": "The chief priest says Orun’s laws are clear and that he sends lessons through tragedy. Orun is said to occupy the tower, and only the chief priest may enter.",
+     "p": 20
     }
    ]
   },
@@ -1060,6 +1135,12 @@
      "cue": "shadowy tear ripped across the firmament",
      "text": "It emerges from a tear in the sky: a serpentine body like a dragon, with a bat’s head, fur and ears, leathery wings, and owl-like talons. It is cloaked in a field of night, breathes black fire with a purple glow, and its wounds heal almost instantly.",
      "p": 65
+    },
+    {
+     "ch": 5,
+     "cue": "The Naslayil shot out of the abyss",
+     "text": "Eats Ravana, burns two exiles to ash, and is baffled when Ishara and the boy turn to shadow. The oxen never fear it. It waits until the chief priest’s ritual in the tower sends it back to the rift.",
+     "p": 43
     }
    ]
   },
@@ -1083,6 +1164,12 @@
      "cue": "That’s a Zeli",
      "text": "What the Naslayil’s black fire turns a person into: a shadowy, faceless, primitive human-shaped creature that attacks mindlessly. Kelivna believes the king’s banishments have been feeding the growing Zeli threat.",
      "p": 84
+    },
+    {
+     "ch": 5,
+     "cue": "two new Zeli turned toward Ishara",
+     "text": "The Naslayil’s fire makes new Zeli out of the exiles. They exist only in the darkness of its field, and fade in the sun.",
+     "p": 51
     }
    ]
   },
@@ -1354,6 +1441,12 @@
      "cue": "On the third day of every week",
      "text": "Opens its gates once a week to Shamori suffering from plagues, sickness or malicious spirits, to pray and receive penance.",
      "p": 59
+    },
+    {
+     "ch": 5,
+     "cue": "The tower of Orun’s Temple overlooks",
+     "text": "The tower is the one point higher than the Walls. Only the chief priest may enter. It holds a golden box, a stone altar, and shelves of clay jars.",
+     "p": 111
     }
    ]
   },
@@ -1384,7 +1477,7 @@
     },
     {
      "ch": 3,
-     "cue": "taking him back to the abyss",
+     "cue": "toward the tear in the sky still bleeding darkness",
      "text": "Reached through a tear in the sky. Darashem is carried toward it before he escapes.",
      "p": 89
     }
@@ -1812,6 +1905,12 @@
      "cue": "Banishment was an extreme punishment",
      "text": "A punishment for treason against the crown or heresy against the temple, which has become more common lately. The gates open, the guilty party is put out, and the Naslayil descends while the city watches.",
      "p": 61
+    },
+    {
+     "ch": 5,
+     "cue": "The penalty for this crime is banishment",
+     "text": "Now a legal penalty for witchcraft: the condemned are bound to a cedar post dragged by two oxen, out the gate, with the people left to watch.",
+     "p": 2
     }
    ]
   },
@@ -1871,6 +1970,12 @@
      "cue": "umbral agents in our midst",
      "text": "Hudashahar, who calls them “umbral agents”, accuses them of the false-god worship that, in the Scripture, first spawned the Naslayil. The king, who thought them harmless, is being pressed to act.",
      "p": 12
+    },
+    {
+     "ch": 5,
+     "cue": "Witchcraft was forbidden by the Scriptures",
+     "text": "Until the banishment, the penalty was unspoken rejection. Ishara calls her work counter curses to help people suffering from curses.",
+     "p": 2
     }
    ]
   },
@@ -1900,6 +2005,12 @@
      "cue": "Within that temple Orun would place his flame",
      "text": "In Shirvana’s story, it is Orun’s flame. It is never to leave Durun, and acts as a beacon guiding the world home.",
      "p": 9
+    },
+    {
+     "ch": 5,
+     "cue": "balancing the Lantern of Orun",
+     "text": "Hudashahar carries it at the banishment. In the tower, its light turns purple as the bowl burns, then white again.",
+     "p": 28
     }
    ]
   },
@@ -1929,6 +2040,12 @@
      "cue": "the wind of change is blowing toward a straight-bladed weapon",
      "text": "The Rakab merchants suggest that straight blades are the future.",
      "p": 104
+    },
+    {
+     "ch": 5,
+     "cue": "royal khopesh dropped by Gilshem",
+     "text": "Gilshem’s royal khopesh lies on the sand where Ishara lands. She uses it on an ox.",
+     "p": 53
     }
    ]
   },
@@ -2021,6 +2138,132 @@
      "p": 68
     }
    ]
+  },
+  {
+   "id": "ravana",
+   "name": "Ravana",
+   "type": "character",
+   "aliases": [
+    "Ravana"
+   ],
+   "pron": "rah-VAH-nah",
+   "see": [
+    "ishara",
+    "naslayil"
+   ],
+   "layers": [
+    {
+     "ch": 5,
+     "cue": "Ravana, the third woman",
+     "text": "One of the five banished with Ishara, and furious at her: Ishara sold her the beeswax effigy she burned. Her ruby amulet incantation sets her rope alight, and the Naslayil eats her moments later.",
+     "p": 37
+    }
+   ]
+  },
+  {
+   "id": "hauron",
+   "name": "Hauron",
+   "type": "being",
+   "aliases": [
+    "Hauron"
+   ],
+   "pron": "HOW-ron",
+   "see": [
+    "ishara",
+    "witches",
+    "resheph"
+   ],
+   "layers": [
+    {
+     "ch": 5,
+     "cue": "That’s Hauron",
+     "text": "The god of magic, shown on an amulet as a man pointing to his mouth beside a falcon. His symbol is a straight line with two wings pointed upward. Ishara invokes him as “gatherer, healer.”",
+     "p": 21
+    }
+   ]
+  },
+  {
+   "id": "resheph",
+   "name": "Resheph",
+   "type": "being",
+   "aliases": [
+    "Resheph"
+   ],
+   "pron": "REH-shef",
+   "see": [
+    "hauron",
+    "asherah"
+   ],
+   "layers": [
+    {
+     "ch": 5,
+     "cue": "Resheph",
+     "text": "God of plague, shown on an amulet as a man holding a club.",
+     "p": 25
+    }
+   ]
+  },
+  {
+   "id": "asherah",
+   "name": "Asherah",
+   "type": "being",
+   "aliases": [
+    "Asherah"
+   ],
+   "pron": "ah-SHEER-ah",
+   "see": [
+    "hauron",
+    "resheph"
+   ],
+   "layers": [
+    {
+     "ch": 5,
+     "cue": "This one is Asherah, right?",
+     "text": "A goddess shown on an amulet as a curvaceous woman. Hudashahar calls her one of the main ones.",
+     "p": 26
+    }
+   ]
+  },
+  {
+   "id": "scripture-of-judgment",
+   "name": "The Scripture of Judgment",
+   "type": "scripture",
+   "aliases": [
+    "Scripture of Judgment"
+   ],
+   "see": [
+    "scripture",
+    "witches",
+    "naslayil"
+   ],
+   "layers": [
+    {
+     "ch": 5,
+     "cue": "The Scripture of Judgment is clear",
+     "text": "Yarikha says it states that witchcraft is disobedience and an abomination, and that the Naslayil is a result of the city’s darkness.",
+     "p": 106
+    }
+   ]
+  },
+  {
+   "id": "ashamora",
+   "name": "Ashamora",
+   "type": "term",
+   "aliases": [
+    "Ashamora"
+   ],
+   "pron": "ah-shah-MOR-ah",
+   "see": [
+    "yarikha"
+   ],
+   "layers": [
+    {
+     "ch": 5,
+     "cue": "Ashamora was in one week",
+     "text": "An upcoming festival. Yarikha’s family is behind on its firewood quota for it.",
+     "p": 82
+    }
+   ]
   }
  ],
  "timeline": [
@@ -2107,6 +2350,27 @@
    "when": "The same day",
    "text": "Guards bring five accused witches before the king at the city gates.",
    "p": 123
+  },
+  {
+   "ch": 5,
+   "cue": "These five apostates stand accused",
+   "when": "Days after the battle",
+   "text": "Five accused “witches” are banished. Ishara survives the Naslayil by turning to shadow.",
+   "p": 1
+  },
+  {
+   "ch": 5,
+   "cue": "Yarikha set up another log",
+   "when": "Days after",
+   "text": "Yarikha refuses to shelter Hanan.",
+   "p": 82
+  },
+  {
+   "ch": 5,
+   "cue": "The sound of hooves against the dirt",
+   "when": "Evening of the banishment",
+   "text": "Balaam arrives at the gates and is brought inside.",
+   "p": 70
   }
  ]
 }
