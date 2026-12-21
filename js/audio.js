@@ -199,7 +199,7 @@ export function play(startS) {
   else startItem(startS ?? sIdx);
   setState("playing");
   if ("mediaSession" in navigator && window.MediaMetadata) {
-    navigator.mediaSession.metadata = new MediaMetadata({ title: `Chapter ${ch}: ${chapter(ch).title}`, artist: "Scripture of the Walls" });
+    navigator.mediaSession.metadata = new MediaMetadata({ title: `Chapter ${ch}: ${chapter(ch).title}`, artist: "Tim Leigh", album: "Scripture of the Walls" });
   }
 }
 export function pause() {

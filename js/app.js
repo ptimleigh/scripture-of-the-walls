@@ -165,6 +165,7 @@ function homeView() {
   <header class="hero">
     <div class="eyebrow">A work in progress</div>
     <h1>Scripture of the Walls</h1>
+    <div class="byline">by Tim Leigh</div>
     <p>Read it. Listen to it. And never lose the thread: the companion wiki only knows what you’ve read.</p>
   </header>
   <div class="card">
